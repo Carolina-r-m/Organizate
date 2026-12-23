@@ -1,0 +1,10 @@
+{
+  "name": "Hoy Toca",
+  "short_name": "Hoy Toca",
+  "lang": "es",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fff6f8",
+  "theme_color": "#fff6f8",
+  "icons": [{ "src": "icono.png", "sizes": "512x512", "type": "image/png" }]
+}
