@@ -34,6 +34,17 @@
 [data-tema=esmeralda] header h1,[data-tema=esmeralda] header h1 em,[data-tema=esmeralda] header p{color:#fff}
 [data-tema=holo] section{border:2px solid #fff;box-shadow:0 8px 22px #8f86e62e}
 [data-tema=pradera] #escena,[data-tema=desierto] #escena{display:block}
+[data-tema=melocoton]{--tinta:#4a2c22;--suave:#8a6655;--principal:#c9573f;--acento:#e5694f;--realce:#f5d67a;--fondo1:#f5a07f;--fondo2:#f5d67a;--tarjeta:#fffefd;--campo:#e5694f14;--linea:#e5694f26;--agua1:#f59b7c;--agua2:#dd6a55;--cuenta:#f9dce1;--rachas:#e5f3cf}
+[data-tema=kawaii]{--tinta:#5a3442;--suave:#946878;--principal:#c4566f;--acento:#d9667f;--realce:#ffd9a0;--fondo1:#fbe8f1;--fondo2:#f8d9e4;--tarjeta:#ffffff;--campo:#f4a9bc24;--linea:#f4a9bc66;--agua1:#8fc0f0;--agua2:#5c93d6;--cuenta:#fdf0d8;--rachas:#fbe3ea}
+[data-tema=nubes]{color-scheme:dark;--tinta:#ffffff;--suave:#e6dcfa;--principal:#ffffff;--sobre:#4d3579;--acento:#ceb9f4;--realce:#ae90cc;--fondo1:#776daa;--fondo2:#725396;--tarjeta:#ae90cc73;--campo:#ffffff26;--linea:#ffffff40;--agua1:#8c72b3;--agua2:#5f4590;--cuenta:#ae90cc73;--rachas:#ae90cc73;--patron:radial-gradient(ellipse 70% 16% at 15% 30%,#d9b8e899,transparent 70%),radial-gradient(ellipse 80% 18% at 95% 55%,#f0c4e066,transparent 70%),radial-gradient(ellipse 90% 20% at 30% 88%,#c9b0f299,transparent 70%)}
+[data-tema=melocoton] body{background:linear-gradient(175deg,#f5a07f,#f2aa7e 30%,#f5c17a 62%,#f5d67a 82%,#cfe88f)}
+[data-tema=nubes] #panel-temas{background:#5f4590}
+[data-tema=melocoton] #escena,[data-tema=kawaii] #escena,[data-tema=nubes] #escena{display:block}
+#foto{width:100%;max-height:340px;object-fit:cover;border-radius:12px;display:block}
+#foto[hidden],#quitar-foto[hidden]{display:none}
+.foto{text-align:center}
+.foto label{display:block;padding:11px;border-radius:14px;background:var(--campo);font-weight:600;font-size:14px;cursor:pointer;margin-top:8px}
+.foto input{position:absolute;opacity:0;width:1px;height:1px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--fondo2)}
 body{font-family:ui-rounded,-apple-system,system-ui,sans-serif;color:var(--tinta);min-height:100vh;background:var(--patron,linear-gradient(transparent,transparent)),linear-gradient(170deg,var(--fondo1),var(--fondo2));-webkit-font-smoothing:antialiased;padding:calc(env(safe-area-inset-top) + 20px) 14px calc(env(safe-area-inset-bottom) + 28px);max-width:460px;margin:auto}
@@ -160,6 +171,13 @@ section.cuenta{grid-column:auto;background:var(--cuenta);display:flex;flex-direc
   </div>
 </section>
 
+<section class="foto">
+  <h2>Mi foto</h2>
+  <img id="foto" alt="Tu foto" hidden>
+  <label for="elegir-foto">Elegir foto<input id="elegir-foto" type="file" accept="image/*"></label>
+  <button id="quitar-foto" hidden>Quitar foto</button>
+</section>
+
 <section class="habitos">
   <h2>Rachas</h2>
   <ul id="habitos"></ul>
@@ -199,7 +217,7 @@ function borrarConAviso(texto, alBorrar) {
   relojAviso = setTimeout(() => aviso.hidden = true, 6000);
 }
 
-const TEMAS = [["rosa", "Rosa", "#fbe3e6", "#3a1d45"], ["cielo", "Azul cielo", "#e4f1fd", "#173a63"], ["salvia", "Salvia", "#edf3e8", "#2f4a38"], ["arena", "Arena", "#f7f3ee", "#2b2521"], ["noche", "Noche", "#2a2033", "#d9bdf0"], ["tokio", "Tokio", "#201640", "#ff5fa2"], ["paris", "París", "#f8f1e7", "#1f2a52"], ["santorini", "Santorini", "#ffffff", "#0d4f8b"], ["y2k", "Años 2000", "#f8c6ee", "#a98be0"], ["panel", "Azul oscuro", "#1c1c22", "#1f6fe5"], ["holo", "Holográfico", "#ffd5f0", "#b9e8ff"], ["esmeralda", "Esmeralda", "#ffffff", "#03906a"], ["lima", "Lima", "#f6ee4e", "#5d6100"], ["pradera", "Pradera", "#cfe8d4", "#c65f2e"], ["desierto", "Desierto", "#fbe7cc", "#c2602f"]];
+const TEMAS = [["rosa", "Rosa", "#fbe3e6", "#3a1d45"], ["cielo", "Azul cielo", "#e4f1fd", "#173a63"], ["salvia", "Salvia", "#edf3e8", "#2f4a38"], ["arena", "Arena", "#f7f3ee", "#2b2521"], ["noche", "Noche", "#2a2033", "#d9bdf0"], ["tokio", "Tokio", "#201640", "#ff5fa2"], ["paris", "París", "#f8f1e7", "#1f2a52"], ["santorini", "Santorini", "#ffffff", "#0d4f8b"], ["y2k", "Años 2000", "#f8c6ee", "#a98be0"], ["panel", "Azul oscuro", "#1c1c22", "#1f6fe5"], ["holo", "Holográfico", "#ffd5f0", "#b9e8ff"], ["esmeralda", "Esmeralda", "#ffffff", "#03906a"], ["lima", "Lima", "#f6ee4e", "#5d6100"], ["melocoton", "Melocotón", "#f5a07f", "#f5d67a"], ["kawaii", "Rosa cuqui", "#fbe8f1", "#d9667f"], ["nubes", "Nubes lila", "#ceb9f4", "#725396"], ["pradera", "Pradera", "#cfe8d4", "#c65f2e"], ["desierto", "Desierto", "#fbe7cc", "#c2602f"]];
 function dibujarTokio() {
   let semilla = 7;
   const azar = (a, b) => a + (semilla = semilla * 16807 % 2147483647) / 2147483647 * (b - a);
@@ -237,14 +255,36 @@ function dibujarTokio() {
 }
 
 function dibujarPaisaje(tema) {
-  const nombres = { tokio: "Calle de Tokio con cerezos en flor", pradera: "Pradera con flores", desierto: "Desierto con molino y cactus" };
+  const nombres = { melocoton: "Perritos y un osito", kawaii: "Conejito y gatito", nubes: "Nubes y mariposas", tokio: "Calle de Tokio con cerezos en flor", pradera: "Pradera con flores", desierto: "Desierto con molino y cactus" };
   if (!nombres[tema]) return;
   $("escena").setAttribute("aria-label", nombres[tema]);
   if (tema === "tokio") return dibujarTokio();
   const c = (x, y, r, color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
   const p = (d, color) => `<path d="${d}" fill="${color}"/>`;
   let d;
-  if (tema === "pradera") {
+  const e = (x, y, rx, ry, color, giro = 0) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${color}" transform="rotate(${giro} ${x} ${y})"/>`;
+  // Muñequito propio: cabeza, orejas, cuerpo y carita.
+  const animal = (x, y, pelo, orejas) => {
+    let a = e(x, y + 52, 30, 30, pelo);
+    if (orejas === "conejo") a += e(x - 14, y - 40, 10, 30, pelo, -12) + e(x + 14, y - 40, 10, 30, pelo, 12) + e(x - 14, y - 40, 4, 20, "#f4a9bc", -12) + e(x + 14, y - 40, 4, 20, "#f4a9bc", 12);
+    if (orejas === "perro") a += e(x - 30, y + 2, 13, 24, "#8a5a3c", 18) + e(x + 30, y + 2, 13, 24, "#8a5a3c", -18);
+    if (orejas === "oso") a += c(x - 25, y - 24, 13, pelo) + c(x + 25, y - 24, 13, pelo);
+    if (orejas === "gato") a += p(`M${x - 33} ${y - 8}l4-36 26 18ZM${x + 33} ${y - 8}l-4-36-26 18Z`, pelo);
+    const cara = orejas === "gato" ? "#ffe27a" : "#3b2a25";
+    return a + e(x, y, 36, 32, pelo) + c(x - 13, y - 3, 4, cara) + c(x + 13, y - 3, 4, cara) + e(x, y + 9, 5, 3.5, orejas === "gato" ? "#f4a9bc" : "#3b2a25") + e(x - 22, y + 9, 6, 4, "#f7a5a5") + e(x + 22, y + 9, 6, 4, "#f7a5a5") + e(x - 16, y + 78, 11, 7, pelo) + e(x + 16, y + 78, 11, 7, pelo);
+  };
+  const corazon = (x, y, t, color) => `<path transform="translate(${x} ${y}) scale(${t})" fill="${color}" d="M0 6C-12-2-9-12-3-10Q0-9 0-6Q0-9 3-10C9-12 12-2 0 6Z"/>`;
+  if (tema === "melocoton") {
+    d = p("M0 0H400V220H0Z", "#f9dce1") + p("M0 170Q200 140 400 170V220H0Z", "#bfe39a") + animal(80, 100, "#b98262", "perro") + animal(200, 112, "#d9a679", "oso") + animal(320, 100, "#f4e3cf", "perro") + corazon(140, 40, 1.4, "#e5694f") + corazon(262, 52, 1, "#e5694f");
+  } else if (tema === "kawaii") {
+    d = p("M0 0H400V220H0Z", "#fbd5e0") + p("M0 180H400V220H0Z", "#fff3e2") + animal(115, 108, "#ffffff", "conejo") + animal(285, 108, "#2d2530", "gato");
+    [[40, 40, 1.6], [200, 60, 2.2], [360, 50, 1.3], [200, 150, 1.2], [44, 130, 1], [356, 128, 1.1]].forEach(([x, y, t]) => d += corazon(x, y, t, "#e8869a"));
+  } else if (tema === "nubes") {
+    d = `<defs><linearGradient id="lila" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5f4a94"/><stop offset=".65" stop-color="#ae90cc"/><stop offset="1" stop-color="#f2c4dc"/></linearGradient></defs>` + p("M0 0H400V220H0Z", "url(#lila)");
+    [[50, 176, 1.3, "#e7cdea"], [190, 196, 1.6, "#f6dcea"], [335, 170, 1.4, "#e7cdea"], [285, 62, .6, "#c9b0e6"]].forEach(([x, y, t, color]) => d += `<g transform="translate(${x} ${y}) scale(${t})">` + c(0, 0, 26, color) + c(30, -12, 32, color) + c(62, 2, 22, color) + e(28, 14, 62, 20, color) + "</g>");
+    [[110, 72, 1.5, -18], [240, 108, 1, 15], [352, 52, .8, -8]].forEach(([x, y, t, g]) => d += `<g transform="translate(${x} ${y}) rotate(${g}) scale(${t})">` + [-1, 1].map(l => e(14 * l, -7, 15, 11, "#2f2150", -25 * l) + e(10 * l, 10, 9, 8, "#2f2150", 25 * l) + e(15 * l, -8, 9, 6, "#ceb9f4", -25 * l)).join("") + e(0, 1, 2.5, 15, "#1d1433") + "</g>");
+    for (let i = 0; i < 28; i++) d += c((i * 97) % 400, (i * 53) % 120, i % 3 ? 1 : 1.8, "#fff");
+  } else if (tema === "pradera") {
     d = p("M0 0H400V220H0Z", "#bfe3e0") + c(330, 50, 24, "#ffd866");
     [[70, 50], [215, 36]].forEach(([x, y]) => d += c(x, y, 14, "#fff") + c(x + 16, y - 7, 18, "#fff") + c(x + 34, y, 13, "#fff"));
     d += p("M0 130Q90 70 200 128T400 110V220H0Z", "#8cbf8a") + p("M0 165Q130 120 250 168T400 150V220H0Z", "#4f9a6a") + p("M0 195Q180 170 400 200V220H0Z", "#2e6049");
@@ -265,6 +305,26 @@ function dibujarPaisaje(tema) {
   $("escena").innerHTML = d;
 }
 
+function ponerFoto() {
+  $("foto").hidden = $("quitar-foto").hidden = !datos.foto;
+  if (datos.foto) $("foto").src = datos.foto;
+}
+// La foto se reduce antes de guardarla para que quepa en el navegador.
+$("elegir-foto").onchange = async e => {
+  const archivo = e.target.files[0];
+  e.target.value = "";
+  if (!archivo) return;
+  try {
+    const img = await createImageBitmap(archivo), escala = Math.min(1, 900 / Math.max(img.width, img.height));
+    const lienzo = document.createElement("canvas");
+    lienzo.width = img.width * escala; lienzo.height = img.height * escala;
+    lienzo.getContext("2d").drawImage(img, 0, 0, lienzo.width, lienzo.height);
+    datos.foto = lienzo.toDataURL("image/jpeg", .82);
+    guardar(); ponerFoto();
+  } catch { alert("No he podido abrir esa imagen."); }
+};
+$("quitar-foto").onclick = () => borrarConAviso("tu foto", () => datos.foto = "");
+
 function ponerTema() {
   const tema = TEMAS.some(t => t[0] === datos.tema) ? datos.tema : "rosa";
   document.documentElement.dataset.tema = tema;
@@ -278,7 +338,7 @@ function ponerTema() {
     b.onclick = () => { datos.tema = id; guardar(); ponerTema(); };
     return b;
   });
-  $("temas").replaceChildren(crear("h3", "", "Ciudades"), ...botones.slice(5, 8), crear("h3", "", "Paisajes"), ...botones.slice(13), crear("h3", "", "Estilos"), ...botones.slice(8, 13), crear("h3", "", "Colores"), ...botones.slice(0, 5));
+  $("temas").replaceChildren(crear("h3", "", "Ciudades"), ...botones.slice(5, 8), crear("h3", "", "Paisajes"), ...botones.slice(16), crear("h3", "", "Estilos"), ...botones.slice(8, 16), crear("h3", "", "Colores"), ...botones.slice(0, 5));
 }
 
 function botonBorrar(texto, alBorrar) {
@@ -297,6 +357,7 @@ function boton(clase, texto, marcada, alMarcar) {
 
 function pintar() {
   const hoy = diaDe(), ahora = new Date();
+  ponerFoto();
   // Las tareas hechas y las citas de días anteriores desaparecen.
   datos.tareas = datos.tareas.filter(t => !t.hecha || t.hecha === hoy);
   datos.citas = datos.citas.filter(c => c.fecha >= hoy).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
