@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hoy Toca</title>
+<meta name="theme-color" content="#f9d0d6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hoy Toca">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:light;--tinta:#2a1b35;--suave:#75657c;--principal:#3a1d45;--sobre:#fff;--acento:#a93e65;--realce:#f6cd5b;--fondo1:#fbe3e6;--fondo2:#e6dcf5;--tarjeta:#fffafa;--campo:#3a1d450d;--linea:#3a1d451a;--agua1:#5b84dd;--agua2:#3553a8;--cuenta:#fdf0e4;--rachas:#eee4fb}
+[data-tema=cielo]{--tinta:#142a45;--suave:#566b85;--principal:#173a63;--acento:#2a6fbf;--realce:#ffd98a;--fondo1:#e4f1fd;--fondo2:#cfe0f5;--tarjeta:#fbfdff;--campo:#173a630d;--linea:#173a631a;--agua1:#4a90d9;--agua2:#245a9c;--cuenta:#fff5e6;--rachas:#e3eefb}
+[data-tema=salvia]{--tinta:#1f2e23;--suave:#5c6e60;--principal:#2f4a38;--acento:#4d7c59;--realce:#f2d583;--fondo1:#edf3e8;--fondo2:#d6e3d2;--tarjeta:#fcfdfa;--campo:#2f4a380d;--linea:#2f4a381a;--agua1:#5a93a0;--agua2:#336672;--cuenta:#f8f1e1;--rachas:#e5eee0}
+[data-tema=arena]{--tinta:#2b2521;--suave:#756a61;--principal:#2b2521;--acento:#a35c38;--realce:#e9b973;--fondo1:#f7f3ee;--fondo2:#ebe3d9;--tarjeta:#fffdfb;--campo:#2b25210d;--linea:#2b25211a;--agua1:#6c7f99;--agua2:#465670;--cuenta:#f6ecdf;--rachas:#efe9e1}
+[data-tema=noche]{color-scheme:dark;--tinta:#f4eef7;--suave:#b5a8bd;--principal:#d9bdf0;--sobre:#23182c;--acento:#e58aae;--realce:#7a3f8f;--fondo1:#1d1524;--fondo2:#120e18;--tarjeta:#2a2033;--campo:#ffffff12;--linea:#ffffff1a;--agua1:#3f5fae;--agua2:#263c75;--cuenta:#342536;--rachas:#2f2442}
+[data-tema=tokio]{--tinta:#232447;--suave:#67627f;--principal:#243566;--acento:#c6374c;--realce:#ffd98a;--fondo1:#fff0ea;--fondo2:#f8d0d8;--tarjeta:#fffaf7;--campo:#2435660f;--linea:#24356624;--agua1:#3a6ea8;--agua2:#243566;--cuenta:#ffe1e6;--rachas:#fde6dd}
+[data-tema=paris]{--tinta:#3a1f1c;--suave:#80605a;--principal:#8f2f2a;--acento:#c63f30;--realce:#fbc13c;--fondo1:#fff1e6;--fondo2:#f8cfc0;--tarjeta:#fffaf6;--campo:#c63f300f;--linea:#c63f3024;--agua1:#e4604f;--agua2:#a8372c;--cuenta:#ffe4a8;--rachas:#fde0d6}
+[data-tema=paris] #escena,[data-tema=italia] #escena{display:block}
+[data-tema=italia]{--tinta:#14333a;--suave:#577078;--principal:#17607a;--acento:#c14a2c;--realce:#f9b233;--fondo1:#fdf3df;--fondo2:#cde9df;--tarjeta:#fffbf2;--campo:#17607a10;--linea:#17607a24;--agua1:#2b93a0;--agua2:#17557a;--cuenta:#ffe4a8;--rachas:#dff2ea}
+[data-tema=santorini]{--tinta:#102f47;--suave:#55707f;--principal:#14466b;--acento:#c4542c;--realce:#f9c16a;--fondo1:#fdf1dc;--fondo2:#f7d9b5;--tarjeta:#fffaf0;--campo:#14466b0f;--linea:#14466b24;--agua1:#23929c;--agua2:#14566f;--cuenta:#fde0b6;--rachas:#dcefea}
+[data-tema=santorini] #escena{display:block}
+[data-tema=y2k]{--tinta:#33204f;--suave:#765f95;--principal:#4a2f73;--acento:#d63f8c;--realce:#ffd75e;--fondo1:#fbd3ee;--fondo2:#cfe3fb;--tarjeta:#fffafd;--campo:#a98be024;--linea:#4a2f73;--agua1:#9a78dc;--agua2:#6b4cb0;--cuenta:#ffc9e3;--rachas:#e6d3fb}
+[data-tema=panel]{color-scheme:dark;--tinta:#f5f5f7;--suave:#a5a5ae;--principal:#ffffff;--sobre:#101014;--acento:#4c9bff;--realce:#2b6fd6;--fondo1:#0a1430;--fondo2:#05070f;--tarjeta:#1c1c22f2;--campo:#ffffff12;--linea:#ffffff14;--agua1:#2a2a33;--agua2:#1c1c22;--cuenta:#1c1c22f2;--rachas:#1c1c22f2;--patron:radial-gradient(ellipse 90% 45% at 100% 25%,#1f6fe5aa,transparent 70%),radial-gradient(ellipse 80% 40% at 0% 70%,#2b4fd599,transparent 70%),radial-gradient(ellipse 60% 25% at 70% 95%,#0a9be066,transparent 70%)}
+[data-tema=y2k] body{background:radial-gradient(circle,#fff 1.5px,transparent 2px) 0 0/34px 34px,linear-gradient(160deg,var(--fondo1),#e9d6fb 50%,var(--fondo2))}
+[data-tema=y2k] section{border:2px solid var(--linea);box-shadow:4px 4px 0 #4a2f7340}
+[data-tema=y2k] h1::after{content:" ✦";color:#d63f8c}
+[data-tema=panel] section{border-radius:14px}
+#escena{display:none;width:100%;height:auto;border-radius:22px;margin-bottom:12px}
+[data-tema=tokio] #escena{display:block}
+[data-tema=esmeralda]{--tinta:#0f3328;--suave:#537067;--principal:#05684c;--acento:#0c8a5c;--realce:#3ee089;--fondo1:#03906a;--fondo2:#02634a;--tarjeta:#fbfffd;--campo:#05684c0f;--linea:#05684c1f;--agua1:#14b77a;--agua2:#077a56;--cuenta:#e6fbf1;--rachas:#dcf6ea}
+[data-tema=lima]{--tinta:#24260d;--suave:#63663f;--principal:#5d6100;--acento:#777b00;--realce:#ffe16b;--fondo1:#e8f0c4;--fondo2:#dcecc0;--tarjeta:#fbf8da;--campo:#5d610014;--linea:#5d610021;--agua1:#829163;--agua2:#4f5d38;--cuenta:#ffe88a;--rachas:#f1efc8;--patron:radial-gradient(ellipse 90% 34% at 12% 100%,#f6ee4e 0 69%,transparent 70%),radial-gradient(ellipse 45% 52% at 108% 62%,#778257 0 69%,transparent 70%),linear-gradient(128deg,transparent 0 58%,#f6ee4eb3 58% 70%,#fbf8da 70% 80%,transparent 80%)}
+[data-tema=pradera]{--tinta:#21392c;--suave:#5e7265;--principal:#2e6049;--acento:#c65f2e;--realce:#f4c64e;--fondo1:#cfe8d4;--fondo2:#f6efd4;--tarjeta:#fffcf0;--campo:#2e60490f;--linea:#2e604921;--agua1:#4f9a7c;--agua2:#2e6049;--cuenta:#ffeaa8;--rachas:#e3efd5}
+[data-tema=desierto]{--tinta:#3b2a22;--suave:#7c685a;--principal:#2f4858;--acento:#c2602f;--realce:#f2b950;--fondo1:#fbe7cc;--fondo2:#f4d3ad;--tarjeta:#fffaf2;--campo:#2f48580f;--linea:#2f485821;--agua1:#4a8fa8;--agua2:#2f5d75;--cuenta:#fde3b8;--rachas:#f8ddc8}
+[data-tema=holo]{--tinta:#2d2a5c;--suave:#6c6a94;--principal:#4b3fa8;--acento:#a646b8;--realce:#c9f2ff;--fondo1:#f4f1ff;--fondo2:#e8f7ff;--tarjeta:#ffffffd9;--campo:#4b3fa80f;--linea:#8f86e633;--agua1:#8a7be8;--agua2:#5a55c0;--cuenta:#fdeafa;--rachas:#eaf6ff;--patron:radial-gradient(circle at 0% 12%,#ffc8ec 0,transparent 42%),radial-gradient(circle at 100% 30%,#b9e8ff 0,transparent 45%),radial-gradient(circle at 15% 70%,#d5ffd9 0,transparent 40%),radial-gradient(circle at 90% 92%,#e4c9ff 0,transparent 45%)}
+[data-tema=esmeralda] header h1,[data-tema=esmeralda] header h1 em,[data-tema=esmeralda] header p{color:#fff}
+[data-tema=holo] section{border:2px solid #fff;box-shadow:0 8px 22px #8f86e62e}
+[data-tema=pradera] #escena,[data-tema=desierto] #escena{display:block}
+[data-tema=melocoton]{--tinta:#4a2c22;--suave:#8a6655;--principal:#c9573f;--acento:#e5694f;--realce:#f5d67a;--fondo1:#f5a07f;--fondo2:#f5d67a;--tarjeta:#fffefd;--campo:#e5694f14;--linea:#e5694f26;--agua1:#f59b7c;--agua2:#dd6a55;--cuenta:#f9dce1;--rachas:#e5f3cf}
+[data-tema=kawaii]{--tinta:#5a3442;--suave:#946878;--principal:#c4566f;--acento:#d9667f;--realce:#ffd9a0;--fondo1:#fbe8f1;--fondo2:#f8d9e4;--tarjeta:#ffffff;--campo:#f4a9bc24;--linea:#f4a9bc66;--agua1:#8fc0f0;--agua2:#5c93d6;--cuenta:#fdf0d8;--rachas:#fbe3ea}
+[data-tema=nubes]{color-scheme:dark;--tinta:#ffffff;--suave:#e6dcfa;--principal:#ffffff;--sobre:#4d3579;--acento:#ceb9f4;--realce:#ae90cc;--fondo1:#776daa;--fondo2:#725396;--tarjeta:#ae90cc73;--campo:#ffffff26;--linea:#ffffff40;--agua1:#8c72b3;--agua2:#5f4590;--cuenta:#ae90cc73;--rachas:#ae90cc73;--patron:radial-gradient(ellipse 70% 16% at 15% 30%,#d9b8e899,transparent 70%),radial-gradient(ellipse 80% 18% at 95% 55%,#f0c4e066,transparent 70%),radial-gradient(ellipse 90% 20% at 30% 88%,#c9b0f299,transparent 70%)}
+[data-tema=chuches]{--tinta:#4d2142;--suave:#8d5f7e;--principal:#b81e73;--acento:#c92a7c;--realce:#ffd9a0;--fondo1:#f9c0d7;--fondo2:#fde3e2;--tarjeta:#fffbfd;--campo:#ebafd82b;--linea:#ebafd880;--agua1:#719ab9;--agua2:#4f7fa6;--cuenta:#fff0dd;--rachas:#fbe0f1}
+[data-tema=chuches] body{background:radial-gradient(circle,#ffffffb3 2.5px,transparent 3px) 0 0/42px 42px,linear-gradient(170deg,#ebafd8,#f9c0d7 40%,#fde3e2)}
+[data-tema=chuches] .agenda{background:linear-gradient(115deg,#fbd3f1,#fde3e2)}
+[data-tema=chuches] #escena{display:block}
+[data-tema=fresitas]{--tinta:#4f2a35;--suave:#8a5966;--principal:#b4496a;--acento:#c4466c;--realce:#ffe3a8;--fondo1:#f0dcde;--fondo2:#f2d3da;--tarjeta:#fffafa;--campo:#d9829a24;--linea:#d9829a5c;--agua1:#d98a9f;--agua2:#b4587a;--cuenta:#fbe0e7;--rachas:#f9e6ea}
+[data-tema=fresitas] body{background:repeating-linear-gradient(90deg,#d9829a33 0 3px,transparent 3px 34px),repeating-linear-gradient(0deg,#d9829a33 0 3px,transparent 3px 34px),linear-gradient(170deg,#f0dcde,#f2d3da)}
+[data-tema=fresitas] header{background:var(--tarjeta);border-radius:22px;padding:12px 14px;margin-inline:0}
+[data-tema=fresitas] #escena{display:block}
+.reloj{display:none;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(135deg,#fbd9e4,#fdeef2)}
+[data-tema=chuches] .reloj,[data-tema=fresitas] .reloj{display:flex}
+#hora{font:700 62px/1 ui-serif,"New York",Georgia,serif;font-variant-numeric:tabular-nums;color:#d6487e;letter-spacing:-.02em}
+.reloj p:last-child{text-align:right;font-size:14px;font-weight:600;color:var(--suave);text-transform:capitalize}
+[data-tema=melocoton] body{background:linear-gradient(175deg,#f5a07f,#f2aa7e 30%,#f5c17a 62%,#f5d67a 82%,#cfe88f)}
+[data-tema=nubes] #panel-temas{background:#5f4590}
+[data-tema=melocoton] #escena,[data-tema=kawaii] #escena,[data-tema=nubes] #escena{display:block}
+#foto{width:100%;max-height:340px;object-fit:cover;border-radius:12px;display:block}
+#foto[hidden],#quitar-foto[hidden]{display:none}
+.foto{text-align:center}
+.foto label{display:block;padding:11px;border-radius:14px;background:var(--campo);font-weight:600;font-size:14px;cursor:pointer;margin-top:8px}
+.foto input{position:absolute;opacity:0;width:1px;height:1px}
+footer{grid-column:1/-1;text-align:center;padding:14px;border-radius:22px;background:var(--tarjeta)}
+footer div{display:flex;gap:8px}
+footer button,footer label{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:14px;background:var(--campo);font-weight:600;font-size:14px;cursor:pointer}
+footer input{position:absolute;opacity:0;width:1px;height:1px}
+[data-tema=nubes] #progreso::before{background:conic-gradient(var(--acento) var(--p),var(--linea) 0)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--fondo2)}
+body{font-family:ui-rounded,-apple-system,system-ui,sans-serif;color:var(--tinta);min-height:100vh;background:var(--patron,linear-gradient(transparent,transparent)),linear-gradient(170deg,var(--fondo1),var(--fondo2));-webkit-font-smoothing:antialiased;padding:calc(env(safe-area-inset-top) + 20px) 14px calc(env(safe-area-inset-bottom) + 28px);max-width:460px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 18px}
+h1{font:700 30px/1.1 ui-serif,"New York",Georgia,serif;letter-spacing:-.01em}
+h1 em{color:var(--acento)}
+header p{color:var(--suave);margin-top:4px;font-size:14px}
+.botones{display:flex;gap:8px;flex:none}
+#abrir-perfil,#avatar{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--linea);background:var(--tarjeta) center/cover;display:grid;place-content:center;font-weight:700;color:var(--acento);font-size:18px}
+#avatar{width:84px;height:84px;font-size:32px;background-color:var(--campo)}
+.retrato{display:flex;flex-direction:column;align-items:center;gap:6px}
+.retrato label,.retrato button{font-size:14px;font-weight:600;color:var(--acento);cursor:pointer;min-height:32px;display:flex;align-items:center}
+.retrato input{position:absolute;opacity:0;width:1px;height:1px}
+.retrato button[hidden]{display:none}
+.campo{display:block;font-size:13px;font-weight:600;color:var(--suave);margin:10px 0}
+.campo input,.campo select{display:block;width:100%;margin-top:4px;color:var(--tinta)}
+select{font:inherit;font-size:16px;background:var(--campo);border:0;border-radius:12px;padding:10px 12px}
+#cumple-texto{font-size:14px;margin-bottom:12px;color:var(--suave)}
+#resumen-perfil{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+#resumen-perfil li{background:var(--campo);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--suave)}
+#resumen-perfil b{display:block;font:600 28px/1.1 ui-serif,"New York",Georgia,serif;color:var(--tinta)}
+#panel-perfil h3{font-size:14px;margin-top:12px}
+.nota{font-size:13px;color:var(--suave)}
+.barras{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0 4px}
+.barras div{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--suave)}
+.barras b{color:var(--tinta);font-variant-numeric:tabular-nums}
+.barras span{display:flex;align-items:flex-end;width:100%;max-width:26px;height:72px;margin:2px 0;border-radius:8px;background:var(--campo);overflow:hidden}
+.barras i{display:block;width:100%;background:var(--acento);border-radius:4px 4px 0 0}
+#graf-habitos{margin-bottom:12px}
+#graf-habitos li{margin-top:8px;font-size:14px;overflow-wrap:anywhere}
+#graf-habitos span{display:block;height:8px;margin:4px 0;border-radius:4px;background:var(--campo);overflow:hidden}
+#graf-habitos i{display:block;height:100%;background:var(--acento)}
+#abrir-temas{flex:none;border-radius:22px;background:var(--tarjeta);border:1px solid var(--linea);padding:0 16px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+#abrir-temas::before{content:"";width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--acento) 50%,var(--principal) 50%)}
+dialog{color:var(--tinta);background:var(--tarjeta);border:0;border-radius:24px;padding:20px;width:min(92vw,400px);margin:auto}
+dialog::backdrop{background:#0006}
+dialog h2{margin-bottom:12px}
+#temas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#temas h3{grid-column:1/-1;font-size:13px;color:var(--suave)}
+dialog{max-height:88vh}
+#temas button{display:flex;align-items:center;gap:12px;text-align:left;padding:6px 10px;font-size:14px;border:1px solid var(--linea);border-radius:16px;font-weight:600}
+#temas button[aria-pressed=true]{border:2px solid var(--acento)}
+#temas button[aria-pressed=true]::after{content:"✓";margin-left:auto;color:var(--acento)}
+#temas i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--c1) 50%,var(--c2) 50%);border:1px solid var(--linea)}
+#cerrar-temas{width:100%;margin-top:12px}
+#aviso{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);max-width:432px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--principal);color:var(--sobre);border-radius:16px;padding:6px 8px 6px 16px;font-size:14px}
+#aviso[hidden]{display:none}
+#aviso button{color:inherit;font-weight:700;padding:0 10px}
+.rejilla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+section{grid-column:1/-1;border-radius:22px;padding:18px;background:var(--tarjeta);border:1px solid var(--linea);box-shadow:0 1px 2px #0000000d,0 8px 24px #0000000d;min-width:0}
+h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-bottom:8px}
+.grande{font:600 42px/1 ui-serif,"New York",Georgia,serif}
+ul{list-style:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;min-height:44px}
+button:disabled{opacity:.4}
+input{min-width:0;width:100%;background:var(--campo);border:0;border-radius:12px;padding:10px 12px;font-size:16px}
+form{display:flex;gap:6px;margin-top:8px}
+.mas{flex:none;background:var(--principal);color:var(--sobre);border-radius:12px;min-width:44px;font-weight:700}
+.borrar{flex:none;width:36px;color:var(--suave);font-size:20px}
+summary{font-size:14px;color:var(--suave);font-weight:600;cursor:pointer;padding:10px 0 2px}
+
+.agenda{display:grid;grid-template-columns:minmax(0,1fr) 196px;column-gap:10px;align-items:start}
+.agenda .grande{font-size:36px}
+.cita{display:flex;align-items:center}
+.cita div{flex:1;min-width:0;border-left:3px solid var(--agua1);padding-left:8px;margin:5px 0;overflow-wrap:anywhere}
+.cita:nth-child(3n+2) div{border-color:var(--acento)}
+.cita:nth-child(3n) div{border-color:#8aa383}
+.cita b{display:block;font-size:14px}
+.cita span{font-size:12px;color:var(--suave)}
+.cita .borrar{width:28px}
+#mes{margin:2px 0 4px;color:var(--acento);text-align:left;padding-left:8px}
+.calendario{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.calendario b{font-size:11px;padding-bottom:4px;color:var(--suave)}
+.calendario button{justify-self:center;position:relative;min-height:28px;border-radius:50%;width:28px;height:28px}
+.calendario .finde{color:var(--suave)}
+.calendario button:disabled{opacity:.4;cursor:default}
+.calendario [aria-current=date]{background:var(--acento);color:var(--sobre);font-weight:700}
+.calendario .con-cita::after{content:"";position:absolute;left:50%;bottom:1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acento)}
+.calendario [aria-current=date].con-cita::after{background:var(--sobre)}
+.agenda details{grid-column:1/-1}
+.agenda form{flex-wrap:wrap}
+.agenda #cita-nombre{flex:1 1 100%}
+.agenda #cita-fecha,.agenda #cita-hora{flex:1}
+@media (max-width:385px){.agenda{grid-template-columns:minmax(0,1fr)}.agenda #mes{margin-top:12px}}
+
+section.agua{grid-column:auto;background:linear-gradient(160deg,var(--agua1),var(--agua2));color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px}
+.anillo{width:104px;height:104px;border-radius:50%;display:grid;place-content:center;background:radial-gradient(closest-side,var(--agua2) 78%,transparent 80%),conic-gradient(#fff var(--p),#ffffff40 0)}
+.anillo b{font-size:24px}
+.anillo span{font-size:12px}
+.agua .fila{display:flex;gap:6px;width:100%}
+#beber{flex:1;background:#fff;color:#2c479a;border-radius:22px;font-weight:700}
+#quitar{width:44px;background:#ffffff33;border-radius:22px}
+
+section.cuenta{grid-column:auto;background:var(--cuenta);display:flex;flex-direction:column}
+.cuenta .grande{font-size:52px}
+#unidad{font:italic 17px ui-serif,Georgia,serif}
+.cuenta details{margin-top:auto}
+.cuenta form{flex-direction:column}
+
+.hoy{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:start}
+.hoy .lado .grande{font-size:48px}
+.hoy .lado p{font-size:13px;color:var(--suave)}
+#progreso{display:flex;align-items:center;gap:6px;margin-top:14px;font-size:13px}
+#progreso::before{content:"";width:22px;height:22px;border-radius:50%;background:radial-gradient(closest-side,var(--tarjeta) 62%,transparent 65%),conic-gradient(var(--acento) var(--p),var(--linea) 0)}
+.hoy li{display:flex;align-items:center;background:var(--campo);border-radius:14px;margin-bottom:5px}
+.marca{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;font-size:15px;font-weight:600;padding-left:10px;overflow-wrap:anywhere}
+.marca::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--suave)}
+.marca[aria-pressed=true]{text-decoration:line-through;color:var(--suave);font-weight:400}
+.marca[aria-pressed=true]::before{content:"✓";border-color:var(--acento);background:var(--acento);color:var(--sobre);text-align:center;line-height:16px;font-size:13px}
+.vacio{color:var(--suave);padding:8px 0;font-size:14px}
+
+.habitos{background:var(--rachas)}
+.habito{padding:6px 0 10px}
+.habito+.habito{border-top:1px solid var(--linea)}
+.arriba{display:flex;align-items:center;gap:10px}
+.arriba .nombre{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.cuadros{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}
+.cuadros i{height:18px;border-radius:6px;background:var(--campo)}
+.cuadros i.lleno{background:var(--acento)}
+.hecho{width:100%;background:var(--principal);color:var(--sobre);border-radius:22px;font-weight:700}
+.hecho[aria-pressed=true]{background:var(--acento)}
+</style>
+</head>
+<body>
+<header><div><h1>Hoy <em>Toca</em></h1><p><b id="saludo"></b> · <span id="fecha"></span></p></div><div class="botones"><button id="abrir-perfil" aria-label="Mi perfil"></button><button id="abrir-temas">Temas</button></div></header>
+<dialog id="panel-temas" aria-label="Temas"><h2>Temas</h2><div id="temas"></div><button class="hecho" id="cerrar-temas">Listo</button></dialog>
+<dialog id="panel-perfil" aria-label="Mi perfil">
+  <h2>Mi perfil</h2>
+  <div class="retrato"><span id="avatar"></span>
+    <label>Cambiar foto<input id="elegir-avatar" type="file" accept="image/*"></label>
+    <button id="quitar-avatar" hidden>Quitar</button></div>
+  <label class="campo">Tu nombre<input id="usuario-nombre" maxlength="24" autocomplete="given-name" placeholder="¿Cómo te llamas?"></label>
+  <label class="campo">Cumpleaños<input id="usuario-cumple" type="date"></label>
+  <label class="campo">Agua al día<select id="usuario-vasos"><option value="6">1,5 litros</option><option value="8">2 litros</option><option value="10">2,5 litros</option><option value="12">3 litros</option></select></label>
+  <p id="cumple-texto"></p>
+  <h2>Cómo vas</h2>
+  <ul id="resumen-perfil"></ul>
+  <h2>Estadísticas</h2>
+  <h3>Agua · últimos 7 días</h3><p class="nota" id="nota-agua"></p><div class="barras" id="graf-agua"></div>
+  <h3>Tareas hechas · últimos 7 días</h3><p class="nota" id="nota-tareas"></p><div class="barras" id="graf-tareas"></div>
+  <h3>Hábitos · últimos 30 días</h3><ul id="graf-habitos"></ul>
+  <button class="hecho" id="cerrar-perfil">Listo</button>
+</dialog>
+<div id="aviso" role="status" hidden><span></span><button>Deshacer</button></div>
+<svg id="escena" viewBox="0 0 400 220" role="img" aria-label=""></svg>
+<main class="rejilla">
+
+<section class="reloj" aria-label="Reloj"><p id="hora"></p><p id="dia-reloj"></p></section>
+
+<section class="agenda">
+  <div><h2 id="semana"></h2><p class="grande" id="numero"></p><h2 id="planes"></h2><ul id="citas"></ul></div>
+  <div><h2 id="mes"></h2><div class="calendario" id="calendario"></div></div>
+  <details id="anadir-cita"><summary>Añadir cita</summary>
+    <form id="nueva-cita"><input id="cita-nombre" aria-label="Cita" placeholder="Cita (y lugar)" maxlength="60" required><input id="cita-fecha" type="date" aria-label="Día" required><input id="cita-hora" type="time" aria-label="Hora" required><button class="mas" aria-label="Añadir cita">+</button></form>
+  </details>
+</section>
+
+<section class="agua">
+  <div class="anillo" id="anillo"><b id="litros"></b><span id="meta"></span></div>
+  <div class="fila"><button id="beber">+ 250 ml</button><button id="quitar" aria-label="Deshacer vaso">↶</button></div>
+</section>
+
+<section class="cuenta">
+  <h2 id="destino"></h2>
+  <p class="grande" id="dias"></p>
+  <p id="unidad"></p>
+  <details><summary>Cambiar fecha</summary>
+    <form id="cuenta"><input id="motivo" aria-label="Qué esperas" placeholder="¿Qué esperas?" maxlength="40"><input id="cuando" type="date" aria-label="Fecha"></form>
+  </details>
+</section>
+
+<section class="hoy">
+  <div class="lado"><h2>Hoy</h2><p class="grande" id="quedan"></p><p id="resumen"></p><p id="progreso"></p></div>
+  <div>
+    <ul id="tareas"></ul>
+    <form id="nueva-tarea"><input aria-label="Nueva tarea" placeholder="Nueva tarea" maxlength="100"><button class="mas" aria-label="Añadir tarea">+</button></form>
+  </div>
+</section>
+
+<section class="foto">
+  <h2>Mi foto</h2>
+  <img id="foto" alt="Tu foto" hidden>
+  <label for="elegir-foto">Elegir foto<input id="elegir-foto" type="file" accept="image/*"></label>
+  <button id="quitar-foto" hidden>Quitar foto</button>
+</section>
+
+<section class="habitos">
+  <h2>Rachas</h2>
+  <ul id="habitos"></ul>
+  <form id="nuevo-habito"><input aria-label="Nuevo hábito" placeholder="Nuevo hábito" maxlength="60"><button class="mas" aria-label="Añadir hábito">+</button></form>
+</section>
+<footer>
+  <h2>Copia de seguridad</h2>
+  <div><button id="exportar">Guardar copia</button><label>Recuperar copia<input id="importar" type="file" accept=".json,application/json"></label></div>
+</footer>
+</main>
+
+<script>
+const CLAVE = "hoytoca";
+const diaDe = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const sumar = (dia, n) => { const d = new Date(dia + "T12:00"); d.setDate(d.getDate() + n); return diaDe(d); };
+
+let datos;
+try { datos = JSON.parse(localStorage.getItem(CLAVE)); } catch {}
+datos = Object.assign({ citas: [], tareas: [], habitos: [{ nombre: "Estirar", dias: [] }], agua: {}, motivo: "", cuando: "" }, datos);
+// Los datos guardados antes de tener perfil no traen "usuario".
+const perfil = () => datos.usuario = Object.assign({ nombre: "", avatar: "", cumple: "", vasos: 8 }, datos.usuario);
+const hechas = () => datos.hechas ||= datos.tareas.reduce((h, t) => { if (t.hecha) h[t.hecha] = (h[t.hecha] || 0) + 1; return h; }, {});
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch {} };
+const $ = id => document.getElementById(id);
+
+function racha(h) {
+  let dia = diaDe(), n = 0;
+  if (!h.dias.includes(dia)) dia = sumar(dia, -1);
+  while (h.dias.includes(dia)) { n++; dia = sumar(dia, -1); }
+  return n;
+}
+
+function crear(tipo, clase, texto) { const e = document.createElement(tipo); if (clase) e.className = clase; if (texto !== undefined) e.textContent = texto; return e; }
+
+let relojAviso;
+function borrarConAviso(texto, alBorrar) {
+  const listas = ["citas", "tareas", "habitos"].map(k => [k, [...datos[k]]]), foto = datos.foto;
+  alBorrar();
+  // Deshacer devuelve solo lo borrado, sin pisar lo que se haya hecho después.
+  const borrados = [];
+  listas.forEach(([k, antes]) => antes.forEach((x, i) => { if (!datos[k].includes(x)) borrados.push([k, i, x]); }));
+  const sinFoto = foto && !datos.foto;
+  pintar();
+  const aviso = $("aviso");
+  aviso.querySelector("span").textContent = "Borrado: " + texto;
+  aviso.hidden = false;
+  aviso.querySelector("button").onclick = () => {
+    borrados.forEach(([k, i, x]) => datos[k].splice(i, 0, x));
+    if (sinFoto && !datos.foto) datos.foto = foto;
+    aviso.hidden = true; pintar();
+  };
+  clearTimeout(relojAviso);
+  relojAviso = setTimeout(() => aviso.hidden = true, 6000);
+}
+
+const TEMAS = [["rosa", "Rosa", "#fbe3e6", "#3a1d45"], ["cielo", "Azul cielo", "#e4f1fd", "#173a63"], ["salvia", "Salvia", "#edf3e8", "#2f4a38"], ["arena", "Arena", "#f7f3ee", "#2b2521"], ["noche", "Noche", "#2a2033", "#d9bdf0"], ["tokio", "Tokio", "#ffd3bd", "#243566"], ["paris", "París", "#fbd3a8", "#a8372c"], ["santorini", "Santorini", "#fbd9a5", "#14466b"], ["italia", "Italia", "#fbe0ae", "#17607a"], ["y2k", "Años 2000", "#f8c6ee", "#a98be0"], ["panel", "Azul oscuro", "#1c1c22", "#1f6fe5"], ["holo", "Holográfico", "#ffd5f0", "#b9e8ff"], ["esmeralda", "Esmeralda", "#ffffff", "#03906a"], ["lima", "Lima", "#f6ee4e", "#5d6100"], ["melocoton", "Melocotón", "#f5a07f", "#f5d67a"], ["kawaii", "Rosa cuqui", "#fbe8f1", "#d9667f"], ["nubes", "Nubes lila", "#ceb9f4", "#725396"], ["pradera", "Pradera", "#cfe8d4", "#c65f2e"], ["desierto", "Desierto", "#fbe7cc", "#c2602f"], ["chuches", "Chuches", "#f9c0d7", "#719ab9"], ["fresitas", "Fresitas", "#f2d3da", "#c4466c"]];
+function dibujarSantorini() {
+  const p = (d, color) => `<path d="${d}" fill="${color}"/>`;
+  const r = (x, y, w, h, color) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}"/>`;
+  const arco = (x, y, w, h, color) => p(`M${x} ${y + h}V${y + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${y + h}Z`, color);
+  // Casa encalada: fachada clara, lado en sombra, cornisa y huecos con arco.
+  const casa = (x, y, w, h, color = "#fdf1dc", puertas = 2) => {
+    let a = r(x, y, w, h, color) + r(x + w * .72, y, w * .28, h, "#f2c49a") + r(x - 2, y - 3, w + 4, 5, "#fffaf0");
+    for (let i = 0; i < puertas; i++) a += arco(x + 6 + i * (w * .7 - 6) / puertas, y + h * .35, 9, Math.min(h * .5, 20), i % 2 ? "#14466b" : "#c4542c");
+    return a;
+  };
+  const cupula = (x, y, t) => casa(x - t, y, t * 2, t * .8, "#fdf1dc", 2) + p(`M${x - t} ${y - 3}a${t} ${t} 0 0 1 ${t * 2} 0Z`, "#1d6f9c") + p(`M${x} ${y - t - 3}a${t} ${t} 0 0 1 ${t} ${t}h-${t * .45}q0-${t * .7}-${t * .55}-${t}Z`, "#14466b") + r(x - 1, y - t - 14, 2, 11, "#14466b") + r(x - 4, y - t - 11, 8, 2, "#14466b");
+  const nube = (x, y, t, color) => `<g transform="translate(${x} ${y}) scale(${t})" fill="${color}"><rect x="-34" y="0" width="80" height="10" rx="5"/><rect x="-14" y="-8" width="44" height="12" rx="6"/></g>`;
+  const velero = (x, y, t) => `<g transform="translate(${x} ${y}) scale(${t})">` + p("M0-44V0H-22Z", "#fdf1dc") + p("M3-34L20 0H3Z", "#f9c16a") + p("M-26 3H26L18 11H-18Z", "#8f3b2a") + r(-20, 14, 40, 2, "#8fd0c8") + "</g>";
+  // Cielo, sol y nubes.
+  let d = r(0, 0, 400, 300, "#fbd9a5") + r(0, 0, 150, 160, "#14466b") + r(150, 0, 10, 160, "#23929c") + `<circle cx="352" cy="50" r="30" fill="#f08a4b"/>`;
+  d += nube(70, 34, 1, "#f2a25c") + nube(206, 28, 1.1, "#fdf1dc") + nube(292, 70, .9, "#f2a25c") + nube(128, 72, .7, "#fbd9a5");
+  // Montañas y mar.
+  d += p("M120 160L190 92l26 22 34-40 44 52 30-20 76 54Z", "#c4542c") + p("M250 74l44 52 30-20 76 54H296Z", "#9c3f2c");
+  d += r(0, 158, 400, 142, "#23929c") + r(0, 196, 400, 104, "#1b7a8a");
+  [[250, 172, 40], [330, 192, 52], [280, 216, 34], [356, 238, 30], [300, 262, 46]].forEach(([x, y, w]) => d += r(x, y, w, 3, "#8fd0c8"));
+  d += velero(268, 186, .9) + velero(356, 214, 1.15);
+  // Acantilado y pueblo, de atrás hacia delante.
+  d += p("M0 150L70 128l60 40 50 6 40 36 24 8 20 40 26 20v22H0Z", "#d9703c") + p("M180 174l40 36 24 8 20 40 26 20v22H212Z", "#a9462e");
+  d += casa(104, 120, 26, 30) + casa(132, 108, 22, 44, "#fdf1dc", 1) + casa(156, 134, 30, 30, "#fbd9a5") + cupula(62, 130, 18);
+  d += casa(0, 92, 34, 84, "#fbd9a5", 1) + arco(8, 100, 16, 26, "#14466b") + casa(30, 150, 62, 40) + casa(90, 168, 48, 40, "#f9c99b") + cupula(168, 186, 30);
+  d += casa(196, 208, 48, 46) + casa(0, 190, 60, 58) + casa(54, 214, 70, 46, "#fffaf0", 3) + casa(120, 222, 58, 48, "#fbd9a5") + casa(174, 244, 56, 40, "#fffaf0") + cupula(30, 232, 17);
+  // Terrazas, escalera, arco y buganvilla del primer plano.
+  d += r(0, 266, 250, 34, "#fdf1dc") + r(0, 266, 250, 5, "#fffaf0") + arco(20, 276, 24, 24, "#14466b") + arco(196, 278, 20, 22, "#c4542c");
+  for (let i = 0; i < 5; i++) d += r(72 + i * 9, 272 + i * 6, 46, 6, i % 2 ? "#f2c49a" : "#f9d9b0");
+  d += p("M250 300v-30a24 24 0 0 1 48 0v30h-12v-28a12 12 0 0 0-24 0v28Z", "#fdf1dc");
+  [[6, 186], [16, 180], [12, 194], [138, 262], [148, 256], [158, 264], [228, 252], [236, 260]].forEach(([x, y], i) => d += `<circle cx="${x}" cy="${y}" r="7" fill="${i % 2 ? "#d9486a" : "#b8336a"}"/>`);
+  $("escena").innerHTML = d;
+}
+
+// Piezas comunes de los paisajes urbanos.
+const formas = {
+  p: (d, color) => `<path d="${d}" fill="${color}"/>`,
+  r: (x, y, w, h, color, radio = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radio}" fill="${color}"/>`,
+  c: (x, y, radio, color) => `<circle cx="${x}" cy="${y}" r="${radio}" fill="${color}"/>`,
+  arco: (x, y, w, h, color) => `<path d="M${x} ${y + h}V${y + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${y + h}Z" fill="${color}"/>`,
+  nube: (x, y, t, color) => `<g transform="translate(${x} ${y}) scale(${t})" fill="${color}"><rect x="-34" y="0" width="80" height="10" rx="5"/><rect x="-14" y="-8" width="44" height="12" rx="6"/></g>`
+};
+
+function dibujarTokio() {
+  const { p, r, c, arco, nube } = formas;
+  let semilla = 7;
+  const azar = (a, b) => a + (semilla = semilla * 16807 % 2147483647) / 2147483647 * (b - a);
+  const texto = (x, y, t, letra, color) => `<text x="${x}" y="${y}" font-size="${t}" font-weight="700" text-anchor="middle" fill="${color}">${letra}</text>`;
+  // Edificio con lado en sombra, ventanas encendidas y cartel vertical.
+  const torre = (x, y, w, h, color, cartel) => {
+    let a = r(x, y, w, h, color) + r(x + w * .72, y, w * .28, h, "#00000022") + r(x - 2, y - 3, w + 4, 5, "#fff3e8");
+    for (let fy = y + 9; fy < y + h - 10; fy += 13) for (let fx = x + 5; fx < x + w - 8; fx += 10) a += r(fx, fy, 5, 7, azar(0, 1) > .4 ? "#ffd98a" : "#ffffff33", 1);
+    if (cartel) {
+      a += r(x + 5, y + 12, 15, cartel.length * 12 + 8, "#fff3e8", 3);
+      [...cartel].forEach((l, i) => a += texto(x + 12.5, y + 26 + i * 12, 11, l, "#c6374c"));
+    }
+    return a;
+  };
+  const cerezo = (x, y, t) => {
+    let a = `<g transform="translate(${x} ${y}) scale(${t})">` + p("M-4 40L-2 6L-14-8L-10-10L0 2L12-12L15-9L3 8L5 40Z", "#6b3548");
+    [[-20, -12, 16], [0, -24, 20], [20, -14, 17], [-6, -8, 16], [12, -2, 13]].forEach(([cx, cy, rr], i) => a += c(cx, cy, rr, i % 2 ? "#f6a9c0" : "#fbc4d3"));
+    for (let i = 0; i < 16; i++) a += c(azar(-28, 28), azar(-36, 6), 2.2, i % 2 ? "#fff0f3" : "#e8799a");
+    return a + "</g>";
+  };
+  // Cielo, sol y nubes.
+  let d = r(0, 0, 400, 300, "#ffd3bd") + r(0, 0, 150, 200, "#243566") + r(150, 0, 10, 200, "#3a6ea8") + c(312, 66, 40, "#e4535f");
+  d += nube(66, 38, 1, "#f2849a") + nube(228, 34, 1.1, "#fff3e8") + nube(360, 108, .9, "#fff3e8") + nube(128, 86, .7, "#ffd3bd");
+  // Monte Fuji y colinas.
+  d += p("M96 200L190 84q12-10 24 0L322 200Z", "#5d6f9f") + p("M202 79q6 0 12 5L322 200H240Z", "#4a5a88") + p("M190 84q12-10 24 0l24 26-12-5-9 12-11-13-12 11-8-12-18 9Z", "#fff6f2");
+  d += p("M0 190Q70 150 150 190T300 184T400 170V240H0Z", "#c9788f");
+  // Pagoda.
+  d += r(347, 92, 4, 26, "#7c2234");
+  [0, 1, 2, 3].forEach(i => { const y = 122 + i * 28, m = 24 + i * 5; d += r(349 - m * .55, y, m * 1.1, 24, "#fff0e4") + arco(344, y + 6, 10, 18, "#7c2234") + p(`M${349 - m - 8} ${y + 2}q${m * .6} -3 ${m * .7} -16h${m * .6 + 16}q${m * .1} 13 ${m * .7} 16l-6 4H${349 - m - 2}Z`, "#a8283f"); });
+  // Río, puente rojo y barca.
+  d += r(0, 232, 400, 68, "#3a6ea8") + r(0, 264, 400, 36, "#2f5a8e");
+  d += p("M140 244q76-42 152 0v8q-76-40-152 0Z", "#c6374c") + [150, 174, 198, 216, 234, 258, 282].map((x, i) => r(x, [224, 214, 209, 208, 209, 214, 224][i], 4, 18, "#8f2036")).join("") + `<path d="M140 228q76-42 152 0" fill="none" stroke="#c6374c" stroke-width="4"/>`;
+  d += p("M300 276h70l-10 12h-50Z", "#6b3548") + p("M320 276v-20q16 8 16 20Z", "#fff3e8");
+  [[180, 262, 40], [236, 282, 52], [130, 292, 34], [372, 262, 24]].forEach(([x, y, w]) => d += r(x, y, w, 3, "#9fc6e6"));
+  // Barrio en primer plano.
+  d += torre(-4, 108, 46, 170, "#3f4a7a", "CINE") + torre(44, 156, 42, 122, "#c6566c", "PAN") + torre(88, 182, 40, 96, "#e8895a", "TÉ");
+  // Puesto de ramen y farolillos.
+  d += r(8, 240, 116, 42, "#fff0e4") + p("M2 242l10-18h108l10 18Z", "#243566") + r(14, 242, 104, 13, "#c6374c") + texto(66, 252, 10, "RAMEN", "#fff6f2") + [20, 46, 72, 98].map(x => r(x, 260, 16, 22, "#8f4a3a", 2)).join("");
+  [8, 124].forEach(x => d += r(x - 1, 244, 2, 8, "#3b1a22") + `<ellipse cx="${x}" cy="262" rx="8" ry="10" fill="#e4535f"/>` + r(x - 5, 251, 10, 3, "#3b1a22") + r(x - 5, 270, 10, 3, "#3b1a22"));
+  d += r(0, 280, 212, 20, "#f4c9b4") + r(0, 280, 212, 4, "#fff3e8");
+  // Torii y cerezos.
+  d += r(152, 232, 8, 50, "#c6374c") + r(196, 232, 8, 50, "#c6374c") + r(146, 240, 64, 6, "#c6374c") + p("M136 222q42 10 84 0l-4 10q-38 8-76 0Z", "#8f2036");
+  d += cerezo(134, 244, .85) + cerezo(214, 250, .7) + cerezo(384, 246, 1);
+  for (let i = 0; i < 26; i++) d += `<ellipse cx="${azar(0, 400).toFixed(0)}" cy="${azar(20, 290).toFixed(0)}" rx="3" ry="1.8" fill="#fbc4d3" transform-origin="center"/>`;
+  $("escena").innerHTML = d;
+}
+
+function dibujarParis() {
+  const { p, r, c, arco, nube } = formas;
+  // Edificio con fachada, lado en sombra, tejado abuhardillado y ventanas.
+  const casa = (x, y, w, h, color, tejado = "#3f4f6b") => {
+    let a = r(x, y, w, h, color) + r(x + w * .74, y, w * .26, h, "#00000018") + p(`M${x - 2} ${y}l7-16h${w - 10}l7 16Z`, tejado) + r(x - 3, y - 2, w + 6, 4, "#fffaf0") + r(x + w * .7, y - 24, 6, 10, "#a8372c");
+    for (let fy = y + 9; fy < y + h - 14; fy += 19) for (let fx = x + 6; fx < x + w - 10; fx += 15) a += arco(fx, fy, 7, 12, "#7a2f35") + r(fx - 2, fy + 12, 11, 2, "#fffaf0");
+    return a + arco(x + w * .3, y - 12, 8, 10, "#fdf1dc");
+  };
+  // Cielo, sol, nubes y globo.
+  let d = r(0, 0, 400, 300, "#fbd3a8") + r(0, 0, 150, 190, "#a8372c") + r(150, 0, 10, 190, "#e4604f") + c(330, 58, 34, "#fbc13c");
+  d += nube(64, 40, 1, "#e4604f") + nube(246, 32, 1.1, "#fff3e2") + nube(352, 96, .9, "#f08a6a") + nube(122, 84, .7, "#fbd3a8");
+  d += `<g transform="translate(100 62)">` + p("M0-30C-28-30-30 2-7 22h14C30 2 28-30 0-30Z", "#fbc13c") + p("M0-30C-12-30-13 2-3 22h6C13 2 12-30 0-30Z", "#fff3e2") + r(-6, 30, 12, 9, "#5b2a22", 2) + `<path d="M-6 22l2 8M6 22l-2 8" stroke="#5b2a22" stroke-width="1.2"/></g>`;
+  // Ciudad al fondo y torre Eiffel.
+  d += p("M0 190V150h28v-14h30v22h34v-12h40v24h120v-28h26v14h34v-22h30v18h30v-12h28v100H0Z", "#e58a6f");
+  d += p("M254 28h4l5 76h-14Z", "#8f2f2a") + r(247, 102, 18, 6, "#6e211f") + p("M249 108h14l9 52h-32Z", "#8f2f2a") + r(234, 158, 44, 8, "#6e211f") + p("M238 166h36l26 66h-20q-4-36-24-36t-24 36h-20Z", "#8f2f2a") + r(255, 14, 2, 16, "#6e211f");
+  d += p("M256 28h2l5 76h-7ZM256 108h7l9 52h-16ZM256 166h18l26 66h-20q-4-36-24-36Z", "#00000026");
+  // Río, puente y barco.
+  d += r(0, 230, 400, 70, "#2f8f99") + r(0, 262, 400, 38, "#257985");
+  d += p("M170 214h230v30h-10a24 20 0 0 0-48 0h-14a24 20 0 0 0-48 0h-14a24 20 0 0 0-48 0h-48Z", "#f6d9ae") + r(170, 210, 230, 6, "#fff3e2");
+  d += p("M246 272h92l-12 16h-68Z", "#8f2f2a") + r(268, 260, 44, 12, "#fff3e2", 3) + [274, 286, 298].map(x => r(x, 263, 7, 6, "#2f8f99", 1)).join("");
+  [[196, 252, 34], [354, 256, 30], [140, 280, 44], [320, 294, 50]].forEach(([x, y, w]) => d += r(x, y, w, 3, "#9bd6cf"));
+  // Barrio en primer plano.
+  d += casa(-4, 130, 48, 150, "#fdf1dc") + casa(46, 160, 52, 120, "#fbc98f", "#a8372c") + casa(100, 176, 44, 104, "#fff6e8") + casa(146, 214, 42, 66, "#f2a07c", "#a8372c");
+  d += r(0, 276, 214, 24, "#f6d9ae") + r(0, 276, 214, 4, "#fff3e2");
+  // Terraza de café y farola.
+  d += p("M50 244h64l8 14H42Z", "#c63f30") + [54, 70, 86, 102].map(x => p(`M${x} 244h8l1 14h-9Z`, "#fff3e2")).join("") + r(62, 266, 20, 3, "#5b2a22") + r(71, 268, 2, 12, "#5b2a22") + r(94, 266, 3, 14, "#5b2a22");
+  d += r(196, 226, 4, 60, "#5b2a22") + p("M190 214h16l-3 14h-10Z", "#fbc13c") + p("M188 214l10-9 10 9Z", "#5b2a22");
+  // Árboles de otoño.
+  [[206, 262, .8], [368, 222, .7], [390, 226, .9], [20, 272, 1]].forEach(([x, y, t]) => d += `<g transform="translate(${x} ${y}) scale(${t})">` + r(-2, 0, 4, 22, "#7a3b28") + c(-9, -4, 11, "#f6a02d") + c(9, -5, 11, "#e4604f") + c(0, -16, 13, "#fbc13c") + "</g>");
+  $("escena").innerHTML = d;
+}
+
+function dibujarItalia() {
+  const { p, r, c, arco, nube } = formas;
+  const casa = (x, y, w, h, color) => {
+    let a = r(x, y, w, h, color) + r(x + w * .72, y, w * .28, h, "#0000001c") + p(`M${x - 3} ${y}l8-11h${w - 10}l8 11Z`, "#b9492f");
+    for (let fy = y + 8; fy < y + h - 12; fy += 18) for (let fx = x + 6; fx < x + w - 10; fx += 15) a += arco(fx, fy, 7, 11, "#17557a") + r(fx - 3, fy + 3, 2.5, 8, "#2e7d5b") + r(fx + 7.5, fy + 3, 2.5, 8, "#2e7d5b");
+    return a;
+  };
+  const cipres = (x, y, t) => `<g transform="translate(${x} ${y}) scale(${t})">` + r(-2, 0, 4, 10, "#6b4a32") + `<ellipse cx="0" cy="-22" rx="8" ry="25" fill="#24684f"/></g>`;
+  // Cielo, sol, nubes y globo tricolor.
+  let d = r(0, 0, 400, 300, "#fbe0ae") + r(0, 0, 150, 180, "#17607a") + r(150, 0, 10, 180, "#2b93a0") + c(344, 50, 32, "#f9a233");
+  d += nube(70, 36, 1, "#f9b96a") + nube(230, 30, 1.1, "#fff6e3") + nube(330, 86, .9, "#fff6e3") + nube(132, 80, .7, "#fbe0ae");
+  d += `<g transform="translate(194 64)">` + p("M0-30C-28-30-30 2-7 22h14C30 2 28-30 0-30Z", "#fff6e3") + p("M0-30C-28-30-30 2-7 22h3C-16-2-14-30 0-30Z", "#2f9e5b") + p("M0-30C28-30 30 2 7 22H4C16-2 14-30 0-30Z", "#d9463c") + r(-6, 30, 12, 9, "#6b4a32", 2) + `<path d="M-6 22l2 8M6 22l-2 8" stroke="#6b4a32" stroke-width="1.2"/></g>`;
+  // Colinas de la Toscana.
+  d += p("M0 160Q70 104 150 148T300 132T400 140V240H0Z", "#9cc59a") + p("M0 184Q110 140 220 180T400 168V240H0Z", "#5fa57c");
+  [[150, 156, .7], [166, 162, .9], [356, 154, .8], [374, 150, 1], [390, 158, .7]].forEach(([x, y, t]) => d += cipres(x, y, t));
+  // Cúpula de catedral.
+  d += r(8, 132, 58, 50, "#fdf1dc") + p("M10 134q0-40 27-50q27 10 27 50Z", "#c9552f") + p("M37 84q27 10 27 50H46q6-30-9-50Z", "#a63f24") + r(33, 70, 8, 15, "#fdf1dc") + p("M31 70l6-10 6 10Z", "#a63f24") + [16, 32, 48].map(x => arco(x, 142, 9, 18, "#17557a")).join("");
+  // Torre de Pisa.
+  let torre = r(-19, -118, 38, 122, "#fff6e3", 3) + r(8, -118, 11, 122, "#0000001a") + r(-12, -136, 24, 20, "#fff6e3", 3);
+  for (let y = -114; y < -8; y += 20) { torre += r(-23, y + 16, 46, 4, "#e2cfa8"); for (let x = -15; x < 12; x += 10) torre += arco(x, y, 6, 14, "#7d8f8a"); }
+  for (let x = -8; x < 7; x += 8) torre += arco(x, -133, 5, 13, "#7d8f8a");
+  d += `<g transform="translate(112 196) rotate(8)">${torre}</g>`;
+  // Coliseo.
+  d += p("M228 222V124Q286 98 322 118V134L394 146V222Z", "#eab878") + p("M322 134L394 146V222H322Z", "#cf9359");
+  [[132, 24], [164, 24], [196, 22]].forEach(([y, h], fila) => { for (let i = 0; i < 10; i++) { const x = 235 + i * 16; if (fila || i < 6) d += arco(x, y + (i > 5 ? 10 : 0), 10, h - 6, "#8c4a2c"); } d += r(228, y + h - 3, 166, 4, "#fbe0b0"); });
+  // Canal con puente y góndola.
+  d += r(0, 236, 400, 64, "#2b93a0") + r(0, 266, 400, 34, "#1d7585");
+  d += casa(-4, 190, 50, 62, "#f08a4b") + casa(48, 206, 44, 46, "#fdf1dc") + casa(94, 198, 40, 54, "#e9b04e") + casa(362, 204, 42, 48, "#e4745a");
+  d += r(0, 250, 140, 8, "#f6d9ae") + p("M134 232q50-30 100 0v26h-14a36 24 0 0 0-72 0h-14Z", "#f6d9ae") + `<path d="M134 232q50-30 100 0" fill="none" stroke="#fff6e3" stroke-width="5"/>`;
+  d += p("M236 268Q296 292 358 264q4-10 9-12q-2 18-11 28q-52 24-104-2Z", "#4a241c") + c(336, 236, 6, "#f3c9a5") + r(329, 229, 14, 3, "#f9b233", 1) + r(330, 242, 12, 26, "#fff6e3", 4) + p("M330 248h12v4h-12ZM330 257h12v4h-12Z", "#d9463c") + `<path d="M325 246l40 42" stroke="#eab878" stroke-width="3"/>`;
+  [[60, 272, 36], [150, 282, 48], [30, 290, 30], [204, 252, 26], [376, 292, 20]].forEach(([x, y, w]) => d += r(x, y, w, 3, "#9bd6cf"));
+  $("escena").innerHTML = d;
+}
+
+function dibujarPaisaje(tema) {
+  const nombres = { paris: "París: torre Eiffel, río con puente y casas", italia: "Italia: torre de Pisa, Coliseo, canal y góndola", santorini: "Santorini: casas blancas con cúpulas azules, mar y veleros", fresitas: "Conejito con una tarta de fresas", chuches: "Nubecitas con cara, cubitos de hielo y cerezas", melocoton: "Perritos y un osito", kawaii: "Conejito y gatito", nubes: "Nubes y mariposas", tokio: "Tokio: monte Fuji, pagoda, puente rojo y cerezos", pradera: "Pradera con flores", desierto: "Desierto con molino y cactus" };
+  if (!nombres[tema]) return;
+  $("escena").setAttribute("aria-label", nombres[tema]);
+  $("escena").setAttribute("viewBox", ["santorini", "paris", "italia", "tokio"].includes(tema) ? "0 0 400 300" : "0 0 400 220");
+  if (tema === "tokio") return dibujarTokio();
+  if (tema === "santorini") return dibujarSantorini();
+  if (tema === "paris") return dibujarParis();
+  if (tema === "italia") return dibujarItalia();
+  const c = (x, y, r, color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
+  const p = (d, color) => `<path d="${d}" fill="${color}"/>`;
+  let d;
+  const e = (x, y, rx, ry, color, giro = 0) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${color}" transform="rotate(${giro} ${x} ${y})"/>`;
+  // Muñequito propio: cabeza, orejas, cuerpo y carita.
+  const animal = (x, y, pelo, orejas) => {
+    let a = e(x, y + 52, 30, 30, pelo);
+    if (orejas === "conejo") a += e(x - 14, y - 40, 10, 30, pelo, -12) + e(x + 14, y - 40, 10, 30, pelo, 12) + e(x - 14, y - 40, 4, 20, "#f4a9bc", -12) + e(x + 14, y - 40, 4, 20, "#f4a9bc", 12);
+    if (orejas === "perro") a += e(x - 30, y + 2, 13, 24, "#8a5a3c", 18) + e(x + 30, y + 2, 13, 24, "#8a5a3c", -18);
+    if (orejas === "oso") a += c(x - 25, y - 24, 13, pelo) + c(x + 25, y - 24, 13, pelo);
+    if (orejas === "gato") a += p(`M${x - 33} ${y - 8}l4-36 26 18ZM${x + 33} ${y - 8}l-4-36-26 18Z`, pelo);
+    const cara = orejas === "gato" ? "#ffe27a" : "#3b2a25";
+    return a + e(x, y, 36, 32, pelo) + c(x - 13, y - 3, 4, cara) + c(x + 13, y - 3, 4, cara) + e(x, y + 9, 5, 3.5, orejas === "gato" ? "#f4a9bc" : "#3b2a25") + e(x - 22, y + 9, 6, 4, "#f7a5a5") + e(x + 22, y + 9, 6, 4, "#f7a5a5") + e(x - 16, y + 78, 11, 7, pelo) + e(x + 16, y + 78, 11, 7, pelo);
+  };
+  const corazon = (x, y, t, color) => `<path transform="translate(${x} ${y}) scale(${t})" fill="${color}" d="M0 6C-12-2-9-12-3-10Q0-9 0-6Q0-9 3-10C9-12 12-2 0 6Z"/>`;
+  if (tema === "fresitas") {
+    d = p("M0 0H400V220H0Z", "#f4bccb") + p("M0 182H400V220H0Z", "#fdeef0") + animal(125, 104, "#fbd6de", "conejo");
+    // Tarta con tres fresas.
+    d += `<rect x="196" y="140" width="150" height="50" rx="14" fill="#fbe9b8"/><rect x="196" y="132" width="150" height="26" rx="13" fill="#fffaf5"/>`;
+    [222, 270, 318].forEach(x => d += p(`M${x - 20} 116q0-14 20-12q20-2 20 12q-4 20-20 28q-16-8-20-28Z`, "#d9486a") + p(`M${x} 106l-11-5 9-1 2-9 3 9 9 1Z`, "#5f9a6c") + [[-8, 118], [6, 115], [0, 128], [10, 126], [-11, 129]].map(([a, b]) => c(x + a, b, 1.6, "#ffe3a8")).join(""));
+    // Cartel.
+    d += `<g transform="rotate(-6 312 54)"><rect x="252" y="30" width="120" height="48" rx="8" fill="#b4587a"/><text x="312" y="63" font-family="ui-rounded,cursive" font-size="28" font-weight="700" font-style="italic" text-anchor="middle" fill="#fff">Suerte</text></g>`;
+    [[40, 44, 1.5], [222, 40, 1], [376, 118, 1.2], [44, 150, .9]].forEach(([x, y, t]) => d += corazon(x, y, t, "#d9667f"));
+  } else if (tema === "chuches") {
+    d = p("M0 0H400V220H0Z", "#f9c0d7") + p("M0 175Q100 145 200 175T400 170V220H0Z", "#fde3e2");
+    // Nubecitas con cara.
+    [[78, 92, 1.15, -10], [215, 148, 1, 6], [330, 72, .95, 12]].forEach(([x, y, t, g]) => d += `<g transform="translate(${x} ${y}) rotate(${g}) scale(${t})">` + [[-24, 6, 20], [-12, -16, 20], [14, -18, 21], [26, 4, 21], [0, 10, 28]].map(([a, b, r]) => c(a, b, r, "#fff")).join("") + c(-11, -1, 3.5, "#4d2142") + c(11, -1, 3.5, "#4d2142") + `<path d="M-5 9q5 5 10 0" fill="none" stroke="#4d2142" stroke-width="2.5" stroke-linecap="round"/>` + e(-22, 8, 6, 4, "#f590b6") + e(22, 8, 6, 4, "#f590b6") + "</g>");
+    // Cubitos de hielo.
+    [[150, 62, 1, 15], [272, 112, .85, -18], [44, 170, .9, -12], [362, 160, 1.05, 20], [128, 162, .7, 28]].forEach(([x, y, t, g]) => d += `<g transform="translate(${x} ${y}) rotate(${g}) scale(${t})"><rect x="-18" y="-18" width="36" height="36" rx="10" fill="#bfe6f5" stroke="#fff" stroke-width="4"/><path d="M-10 0v-6q0-4 4-4h6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`);
+    // Cerezas.
+    [[228, 50], [152, 122], [305, 165]].forEach(([x, y]) => d += `<path d="M${x - 8} ${y}Q${x - 2} ${y - 20} ${x + 8} ${y - 22}Q${x + 6} ${y - 10} ${x + 9} ${y + 3}" fill="none" stroke="#4f9a7c" stroke-width="2.5"/>` + c(x - 8, y + 4, 9, "#e8607f") + c(x + 9, y + 7, 9, "#c92a7c") + c(x - 11, y + 1, 2.5, "#fff") + c(x + 6, y + 4, 2.5, "#fff"));
+    [[24, 36], [190, 100], [386, 112], [260, 26], [98, 30]].forEach(([x, y]) => d += p(`M${x} ${y - 9}q2 7 9 9q-7 2-9 9q-2-7-9-9q7-2 9-9Z`, "#fff"));
+  } else if (tema === "melocoton") {
+    d = p("M0 0H400V220H0Z", "#f9dce1") + p("M0 170Q200 140 400 170V220H0Z", "#bfe39a") + animal(80, 100, "#b98262", "perro") + animal(200, 112, "#d9a679", "oso") + animal(320, 100, "#f4e3cf", "perro") + corazon(140, 40, 1.4, "#e5694f") + corazon(262, 52, 1, "#e5694f");
+  } else if (tema === "kawaii") {
+    d = p("M0 0H400V220H0Z", "#fbd5e0") + p("M0 180H400V220H0Z", "#fff3e2") + animal(115, 108, "#ffffff", "conejo") + animal(285, 108, "#2d2530", "gato");
+    [[40, 40, 1.6], [200, 60, 2.2], [360, 50, 1.3], [200, 150, 1.2], [44, 130, 1], [356, 128, 1.1]].forEach(([x, y, t]) => d += corazon(x, y, t, "#e8869a"));
+  } else if (tema === "nubes") {
+    d = `<defs><linearGradient id="lila" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5f4a94"/><stop offset=".65" stop-color="#ae90cc"/><stop offset="1" stop-color="#f2c4dc"/></linearGradient></defs>` + p("M0 0H400V220H0Z", "url(#lila)");
+    [[50, 176, 1.3, "#e7cdea"], [190, 196, 1.6, "#f6dcea"], [335, 170, 1.4, "#e7cdea"], [285, 62, .6, "#c9b0e6"]].forEach(([x, y, t, color]) => d += `<g transform="translate(${x} ${y}) scale(${t})">` + c(0, 0, 26, color) + c(30, -12, 32, color) + c(62, 2, 22, color) + e(28, 14, 62, 20, color) + "</g>");
+    [[110, 72, 1.5, -18], [240, 108, 1, 15], [352, 52, .8, -8]].forEach(([x, y, t, g]) => d += `<g transform="translate(${x} ${y}) rotate(${g}) scale(${t})">` + [-1, 1].map(l => e(14 * l, -7, 15, 11, "#2f2150", -25 * l) + e(10 * l, 10, 9, 8, "#2f2150", 25 * l) + e(15 * l, -8, 9, 6, "#ceb9f4", -25 * l)).join("") + e(0, 1, 2.5, 15, "#1d1433") + "</g>");
+    for (let i = 0; i < 28; i++) d += c((i * 97) % 400, (i * 53) % 120, i % 3 ? 1 : 1.8, "#fff");
+  } else if (tema === "pradera") {
+    d = p("M0 0H400V220H0Z", "#bfe3e0") + c(330, 50, 24, "#ffd866");
+    [[70, 50], [215, 36]].forEach(([x, y]) => d += c(x, y, 14, "#fff") + c(x + 16, y - 7, 18, "#fff") + c(x + 34, y, 13, "#fff"));
+    d += p("M0 130Q90 70 200 128T400 110V220H0Z", "#8cbf8a") + p("M0 165Q130 120 250 168T400 150V220H0Z", "#4f9a6a") + p("M0 195Q180 170 400 200V220H0Z", "#2e6049");
+    for (let i = 0; i < 16; i++) {
+      const x = 14 + i * 25, y = 176 + (i * 37 % 30), color = ["#fff6dd", "#f4c64e", "#e9795c"][i % 3];
+      d += `<path d="M${x} ${y}v24" stroke="#1f4533" stroke-width="2"/>`;
+      [[0, -5], [5, -1], [3, 5], [-3, 5], [-5, -1]].forEach(([a, b]) => d += c(x + a, y + b, 4, color));
+      d += c(x, y, 3, "#8a4a22");
+    }
+  } else {
+    d = p("M0 0H400V220H0Z", "#fbe0b8") + c(300, 70, 32, "#f08a4b");
+    d += p("M0 150L80 80l40 36 45-52 90 86Z", "#c98a6b") + p("M0 160Q110 105 230 160T400 135V220H0Z", "#e9a55c") + p("M0 190Q150 150 280 195T400 185V220H0Z", "#d1813f");
+    d += p("M82 108h16l8 62H74Z", "#fff6e8");
+    [0, 90, 180, 270].forEach(g => d += `<path d="M90 104l-6-46h12Z" fill="#2f4858" transform="rotate(${g + 45} 90 104)"/>`);
+    d += c(90, 104, 6, "#c2602f");
+    [[338, 118, 1], [250, 148, .6]].forEach(([x, y, e]) => d += `<g transform="translate(${x} ${y}) scale(${e})" fill="none" stroke="#3f7a5a" stroke-linecap="round" stroke-linejoin="round"><path d="M0 70V0" stroke-width="16"/><path d="M0 44h-22V20M0 32h22V8" stroke-width="10"/></g>`);
+  }
+  $("escena").innerHTML = d;
+}
+
+function ponerFoto() {
+  $("foto").hidden = $("quitar-foto").hidden = !datos.foto;
+  if (datos.foto) $("foto").src = datos.foto;
+}
+// La foto se reduce antes de guardarla para que quepa en el navegador.
+$("elegir-foto").onchange = async e => {
+  const archivo = e.target.files[0];
+  e.target.value = "";
+  if (!archivo) return;
+  try {
+    const img = await createImageBitmap(archivo), escala = Math.min(1, 900 / Math.max(img.width, img.height));
+    const lienzo = document.createElement("canvas");
+    lienzo.width = img.width * escala; lienzo.height = img.height * escala;
+    lienzo.getContext("2d").drawImage(img, 0, 0, lienzo.width, lienzo.height);
+    datos.foto = lienzo.toDataURL("image/jpeg", .82);
+    guardar(); ponerFoto();
+  } catch { alert("No he podido abrir esa imagen."); }
+};
+$("quitar-foto").onclick = () => borrarConAviso("tu foto", () => datos.foto = "");
+
+$("exportar").onclick = () => {
+  const enlace = document.createElement("a");
+  enlace.href = URL.createObjectURL(new Blob([JSON.stringify(datos)], { type: "application/json" }));
+  enlace.download = "hoy-toca-" + diaDe() + ".json";
+  enlace.click();
+  setTimeout(() => URL.revokeObjectURL(enlace.href), 1000);
+};
+$("importar").onchange = async e => {
+  const archivo = e.target.files[0];
+  e.target.value = "";
+  if (!archivo) return;
+  let copia;
+  try { copia = JSON.parse(await archivo.text()); } catch {}
+  const valida = copia && Array.isArray(copia.tareas) && copia.tareas.every(t => t && typeof t.nombre === "string")
+    && Array.isArray(copia.habitos) && copia.habitos.every(h => h && typeof h.nombre === "string" && Array.isArray(h.dias))
+    && Array.isArray(copia.citas || []) && (copia.citas || []).every(c => c && typeof c.fecha === "string" && typeof c.hora === "string");
+  if (!valida) return alert("Ese archivo no es una copia de Hoy Toca.");
+  if (!confirm("Se sustituirá lo que tienes ahora por la copia. ¿Seguir?")) return;
+  datos = Object.assign({ citas: [], agua: {}, motivo: "", cuando: "" }, copia);
+  $("aviso").hidden = true;
+  ponerTema(); pintar();
+};
+
+function ponerTema() {
+  const tema = TEMAS.some(t => t[0] === datos.tema) ? datos.tema : "rosa";
+  document.documentElement.dataset.tema = tema;
+  dibujarPaisaje(tema);
+  document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.documentElement).getPropertyValue("--fondo1").trim();
+  const botones = TEMAS.map(([id, nombre, c1, c2]) => {
+    const b = crear("button", "", ""), muestra = crear("i");
+    muestra.style.setProperty("--c1", c1); muestra.style.setProperty("--c2", c2);
+    b.append(muestra, nombre);
+    b.setAttribute("aria-pressed", id === tema);
+    b.onclick = () => { datos.tema = id; guardar(); ponerTema(); };
+    return b;
+  });
+  $("temas").replaceChildren(crear("h3", "", "Ciudades"), ...botones.slice(5, 9), crear("h3", "", "Paisajes"), ...botones.slice(17), crear("h3", "", "Estilos"), ...botones.slice(9, 17), crear("h3", "", "Colores"), ...botones.slice(0, 5));
+}
+
+function botonBorrar(texto, alBorrar) {
+  const x = crear("button", "borrar", "×");
+  x.setAttribute("aria-label", "Borrar " + texto);
+  x.onclick = () => borrarConAviso(texto, alBorrar);
+  return x;
+}
+
+function boton(clase, texto, marcada, alMarcar) {
+  const b = crear("button", clase, texto);
+  b.setAttribute("aria-pressed", marcada);
+  b.onclick = () => { alMarcar(); pintar(); };
+  return b;
+}
+
+// Mes actual, de lunes a domingo. Al tocar un día se abre el formulario con esa fecha.
+function pintarCalendario(hoy) {
+  const [anio, mes] = hoy.split("-").map(Number), primero = new Date(anio, mes - 1, 1);
+  const hueco = (primero.getDay() + 6) % 7, largo = new Date(anio, mes, 0).getDate();
+  const celdas = [..."LMXJVSD"].map(letra => crear("b", "", letra));
+  for (let i = 0; i < hueco; i++) celdas.push(crear("span"));
+  for (let n = 1; n <= largo; n++) {
+    const dia = diaDe(new Date(anio, mes - 1, n)), b = crear("button", "", n);
+    b.type = "button";
+    const conCita = datos.citas.some(c => c.fecha === dia);
+    b.classList.toggle("con-cita", conCita);
+    b.classList.toggle("finde", (hueco + n - 1) % 7 > 4);
+    if (dia === hoy) b.setAttribute("aria-current", "date");
+    b.setAttribute("aria-label", "Añadir cita el día " + n + (conCita ? " (ya tiene citas)" : ""));
+    b.disabled = dia < hoy;
+    b.onclick = () => { $("anadir-cita").open = true; $("cita-fecha").value = dia; $("cita-nombre").focus(); };
+    celdas.push(b);
+  }
+  $("mes").textContent = primero.toLocaleDateString("es-ES", { month: "long" });
+  $("calendario").replaceChildren(...celdas);
+}
+
+function pintarReloj() {
+  const ahora = new Date();
+  $("hora").textContent = ahora.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+  $("dia-reloj").textContent = ahora.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "short" });
+}
+setInterval(pintarReloj, 5000);
+
+function ponerAvatar(e) {
+  const u = perfil(), inicial = u.nombre.trim().charAt(0).toUpperCase() || "☺";
+  e.style.backgroundImage = u.avatar ? `url("${u.avatar}")` : "";
+  e.textContent = u.avatar ? "" : inicial;
+}
+
+function textoCumple(hoy) {
+  const cumple = perfil().cumple;
+  if (!cumple) return "";
+  let proximo = hoy.slice(0, 4) + cumple.slice(4);
+  if (proximo < hoy) proximo = (+hoy.slice(0, 4) + 1) + cumple.slice(4);
+  const faltan = Math.round((Date.parse(proximo) - Date.parse(hoy)) / 86400000);
+  return !faltan ? "🎂 ¡Feliz cumpleaños!" : faltan === 1 ? "🎂 Mañana es tu cumpleaños" : "🎂 Faltan " + faltan + " días para tu cumpleaños";
+}
+
+function mejorRacha(h) {
+  let mejor = 0, seguidos = 0, anterior = "";
+  [...new Set(h.dias)].sort().forEach(dia => {
+    seguidos = anterior && sumar(anterior, 1) === dia ? seguidos + 1 : 1;
+    mejor = Math.max(mejor, seguidos); anterior = dia;
+  });
+  return mejor;
+}
+
+function barras(id, dias, valores, tope, texto) {
+  $(id).replaceChildren(...dias.map((dia, i) => {
+    const col = crear("div"), pista = crear("span"), barra = crear("i");
+    barra.style.height = Math.min(valores[i] / tope, 1) * 100 + "%";
+    pista.append(barra);
+    col.title = dia + ": " + texto(valores[i]);
+    col.append(crear("b", "", valores[i].toLocaleString("es-ES")), pista, new Date(dia + "T12:00").toLocaleDateString("es-ES", { weekday: "narrow" }));
+    return col;
+  }));
+}
+
+function pintarEstadisticas(hoy) {
+  const dias = [6, 5, 4, 3, 2, 1, 0].map(n => sumar(hoy, -n)), meta = perfil().vasos;
+  const vasos = dias.map(d => datos.agua[d] || 0), tareas = dias.map(d => hechas()[d] || 0);
+  barras("graf-agua", dias, vasos.map(v => v / 4), meta / 4, v => v + " litros");
+  const cumplidos = vasos.filter(v => v >= meta).length, total = tareas.reduce((a, b) => a + b, 0);
+  $("nota-agua").textContent = "En litros. Meta cumplida " + cumplidos + (cumplidos === 1 ? " día" : " días") + " de 7.";
+  barras("graf-tareas", dias, tareas, Math.max(1, ...tareas), v => v + " tareas");
+  $("nota-tareas").textContent = total + (total === 1 ? " tarea hecha" : " tareas hechas") + " en la semana.";
+  const mes = Array.from({ length: 30 }, (_, n) => sumar(hoy, -n));
+  $("graf-habitos").replaceChildren(...(datos.habitos.length ? datos.habitos.map(h => {
+    const n = mes.filter(d => h.dias.includes(d)).length, li = crear("li", "", h.nombre), pista = crear("span"), barra = crear("i");
+    barra.style.width = n / 30 * 100 + "%";
+    pista.append(barra);
+    li.append(pista, crear("p", "nota", n + " de 30 días · mejor racha: " + mejorRacha(h)));
+    return li;
+  }) : [crear("li", "nota", "Aún no tienes hábitos.")]));
+}
+
+function pintarPerfil(hoy) {
+  pintarEstadisticas(hoy);
+  const u = perfil();
+  ponerAvatar($("avatar")); ponerAvatar($("abrir-perfil"));
+  $("quitar-avatar").hidden = !u.avatar;
+  $("usuario-nombre").value = u.nombre;
+  $("usuario-cumple").value = u.cumple;
+  $("usuario-vasos").value = u.vasos;
+  $("cumple-texto").textContent = textoCumple(hoy);
+  $("resumen-perfil").replaceChildren(...[
+    [Math.max(0, ...datos.habitos.map(racha)), "días de racha actual"],
+    [datos.tareas.filter(t => t.hecha === hoy).length, "tareas hechas hoy"],
+    [datos.citas.length, "citas pendientes"],
+    [((datos.agua[hoy] || 0) / 4).toLocaleString("es-ES"), "litros hoy"]
+  ].map(([n, texto]) => { const li = crear("li"); li.append(crear("b", "", n), texto); return li; }));
+}
+
+function pintar() {
+  const hoy = diaDe(), ahora = new Date();
+  ponerFoto();
+  pintarReloj();
+  const saludo = ahora.getHours() < 6 ? "Buenas noches" : ahora.getHours() < 14 ? "Buenos días" : ahora.getHours() < 21 ? "Buenas tardes" : "Buenas noches";
+  const { nombre, cumple, vasos: meta } = perfil();
+  const esCumple = cumple && cumple.slice(5) === hoy.slice(5);
+  $("saludo").textContent = (esCumple ? "¡Feliz cumpleaños" : saludo) + (nombre ? ", " + nombre : "") + (esCumple ? "!" : "");
+  hechas();
+  // Las tareas hechas y las citas de días anteriores desaparecen.
+  datos.tareas = datos.tareas.filter(t => !t.hecha || t.hecha === hoy);
+  datos.citas = datos.citas.filter(c => c.fecha >= hoy).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+  guardar();
+  $("fecha").textContent = ahora.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+  $("semana").textContent = ahora.toLocaleDateString("es-ES", { weekday: "short" });
+  $("numero").textContent = ahora.getDate();
+
+  const deHoy = datos.citas.filter(c => c.fecha === hoy).length;
+  $("planes").textContent = deHoy === 1 ? "1 plan" : deHoy + " planes";
+  $("citas").replaceChildren(...(datos.citas.length ? datos.citas.map(c => {
+    const li = crear("li", "cita"), texto = crear("div");
+    const dia = c.fecha === hoy ? "" : new Date(c.fecha + "T12:00").toLocaleDateString("es-ES", { day: "numeric", month: "short" }) + " · ";
+    texto.append(crear("b", "", c.nombre), crear("span", "", dia + c.hora));
+    li.append(texto, botonBorrar(c.nombre, () => datos.citas.splice(datos.citas.indexOf(c), 1)));
+    return li;
+  }) : [crear("li", "vacio", "Sin citas a la vista")]));
+
+  pintarCalendario(hoy);
+
+  const total = datos.tareas.length, quedan = datos.tareas.filter(t => !t.hecha).length;
+  $("quedan").textContent = quedan;
+  $("resumen").textContent = quedan === 1 ? "tarea pendiente" : "tareas pendientes";
+  $("progreso").textContent = (total - quedan) + " de " + total;
+  $("progreso").style.setProperty("--p", (total ? (total - quedan) / total * 100 : 0) + "%");
+  $("tareas").replaceChildren(...(total ? datos.tareas.map((t, i) => {
+    const li = crear("li");
+    li.append(boton("marca", t.nombre, !!t.hecha, () => {
+      const h = hechas(), dia = t.hecha || hoy;
+      h[dia] = Math.max(0, (h[dia] || 0) + (t.hecha ? -1 : 1));
+      t.hecha = t.hecha ? "" : hoy;
+    }), botonBorrar(t.nombre, () => datos.tareas.splice(i, 1)));
+    return li;
+  }) : [crear("li", "vacio", "¿Qué toca hoy?")]));
+
+  $("habitos").replaceChildren(...datos.habitos.map((h, i) => {
+    const li = crear("li", "habito"), arriba = crear("div", "arriba"), cuadros = crear("div", "cuadros"), n = racha(h), hecho = h.dias.includes(hoy);
+    arriba.append(crear("span", "grande", n), crear("span", "nombre", h.nombre + (n === 1 ? " · día seguido" : " · días seguidos")), botonBorrar(h.nombre, () => datos.habitos.splice(i, 1)));
+    cuadros.setAttribute("aria-hidden", "true");
+    for (let d = 13; d >= 0; d--) cuadros.append(crear("i", h.dias.includes(sumar(hoy, -d)) ? "lleno" : ""));
+    li.append(arriba, cuadros, boton("hecho", hecho ? "✓ Hecho hoy" : "Marcar hecho", hecho,
+      () => h.dias = hecho ? h.dias.filter(d => d !== hoy) : [...h.dias, hoy]));
+    return li;
+  }));
+
+  const vasos = datos.agua[hoy] || 0;
+  $("litros").textContent = (vasos / 4).toLocaleString("es-ES");
+  $("anillo").style.setProperty("--p", Math.min(vasos / meta, 1) * 100 + "%");
+  $("meta").textContent = "de " + (meta / 4).toLocaleString("es-ES") + " litros";
+  $("quitar").disabled = !vasos;
+
+  $("motivo").value = datos.motivo;
+  $("cuando").value = datos.cuando;
+  $("destino").textContent = datos.motivo || "Cuenta atrás";
+  let numero = "–", unidad = "pon una fecha";
+  if (datos.cuando) {
+    const n = Math.round((Date.parse(datos.cuando) - Date.parse(hoy)) / 86400000);
+    numero = n >= 0 ? n : "✓";
+    unidad = n > 1 ? "días quedan" : n === 1 ? "día queda" : n === 0 ? "¡es hoy!" : "ya pasó";
+  }
+  $("dias").textContent = numero;
+  $("unidad").textContent = unidad;
+  pintarPerfil(hoy);
+}
+
+function alEnviar(id, anadir) {
+  $(id).onsubmit = e => {
+    e.preventDefault();
+    const campo = e.target.querySelector("input"), nombre = campo.value.trim();
+    if (!nombre) return;
+    anadir(nombre); campo.value = ""; pintar();
+  };
+}
+alEnviar("nueva-tarea", nombre => datos.tareas.push({ nombre, hecha: "" }));
+alEnviar("nuevo-habito", nombre => datos.habitos.push({ nombre, dias: [] }));
+$("beber").onclick = () => { const h = diaDe(); datos.agua[h] = (datos.agua[h] || 0) + 1; pintar(); };
+$("quitar").onclick = () => { const h = diaDe(); if (datos.agua[h]) datos.agua[h]--; pintar(); };
+$("nueva-cita").onsubmit = e => {
+  e.preventDefault();
+  const nombre = $("cita-nombre").value.trim();
+  if (!nombre) return;
+  datos.citas.push({ nombre, fecha: $("cita-fecha").value, hora: $("cita-hora").value });
+  e.target.reset(); pintar();
+};
+$("cuenta").onsubmit = e => e.preventDefault();
+$("motivo").onchange = e => { datos.motivo = e.target.value; pintar(); };
+$("cuando").onchange = e => { datos.cuando = e.target.value; pintar(); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pintar(); });
+$("abrir-perfil").onclick = () => { pintar(); $("panel-perfil").showModal(); };
+$("cerrar-perfil").onclick = () => $("panel-perfil").close();
+$("usuario-nombre").onchange = e => { perfil().nombre = e.target.value.trim(); pintar(); };
+$("usuario-cumple").onchange = e => { perfil().cumple = e.target.value; pintar(); };
+$("usuario-vasos").onchange = e => { perfil().vasos = +e.target.value; pintar(); };
+$("quitar-avatar").onclick = () => { perfil().avatar = ""; pintar(); };
+// La foto de perfil se recorta en cuadrado y se reduce antes de guardarla.
+$("elegir-avatar").onchange = async e => {
+  const archivo = e.target.files[0];
+  e.target.value = "";
+  if (!archivo) return;
+  try {
+    const img = await createImageBitmap(archivo), lado = Math.min(img.width, img.height);
+    const lienzo = document.createElement("canvas");
+    lienzo.width = lienzo.height = 240;
+    lienzo.getContext("2d").drawImage(img, (img.width - lado) / 2, (img.height - lado) / 2, lado, lado, 0, 0, 240, 240);
+    perfil().avatar = lienzo.toDataURL("image/jpeg", .85);
+    pintar();
+  } catch { alert("No he podido abrir esa imagen."); }
+};
+$("abrir-temas").onclick = () => $("panel-temas").showModal();
+$("cerrar-temas").onclick = () => $("panel-temas").close();
+ponerTema();
+pintar();
+</script>
+</body>
+</html>
