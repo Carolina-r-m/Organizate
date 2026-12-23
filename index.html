@@ -37,6 +37,10 @@
 [data-tema=melocoton]{--tinta:#4a2c22;--suave:#8a6655;--principal:#c9573f;--acento:#e5694f;--realce:#f5d67a;--fondo1:#f5a07f;--fondo2:#f5d67a;--tarjeta:#fffefd;--campo:#e5694f14;--linea:#e5694f26;--agua1:#f59b7c;--agua2:#dd6a55;--cuenta:#f9dce1;--rachas:#e5f3cf}
 [data-tema=kawaii]{--tinta:#5a3442;--suave:#946878;--principal:#c4566f;--acento:#d9667f;--realce:#ffd9a0;--fondo1:#fbe8f1;--fondo2:#f8d9e4;--tarjeta:#ffffff;--campo:#f4a9bc24;--linea:#f4a9bc66;--agua1:#8fc0f0;--agua2:#5c93d6;--cuenta:#fdf0d8;--rachas:#fbe3ea}
 [data-tema=nubes]{color-scheme:dark;--tinta:#ffffff;--suave:#e6dcfa;--principal:#ffffff;--sobre:#4d3579;--acento:#ceb9f4;--realce:#ae90cc;--fondo1:#776daa;--fondo2:#725396;--tarjeta:#ae90cc73;--campo:#ffffff26;--linea:#ffffff40;--agua1:#8c72b3;--agua2:#5f4590;--cuenta:#ae90cc73;--rachas:#ae90cc73;--patron:radial-gradient(ellipse 70% 16% at 15% 30%,#d9b8e899,transparent 70%),radial-gradient(ellipse 80% 18% at 95% 55%,#f0c4e066,transparent 70%),radial-gradient(ellipse 90% 20% at 30% 88%,#c9b0f299,transparent 70%)}
+[data-tema=chuches]{--tinta:#4d2142;--suave:#8d5f7e;--principal:#b81e73;--acento:#c92a7c;--realce:#ffd9a0;--fondo1:#f9c0d7;--fondo2:#fde3e2;--tarjeta:#fffbfd;--campo:#ebafd82b;--linea:#ebafd880;--agua1:#719ab9;--agua2:#4f7fa6;--cuenta:#fff0dd;--rachas:#fbe0f1}
+[data-tema=chuches] body{background:radial-gradient(circle,#ffffffb3 2.5px,transparent 3px) 0 0/42px 42px,linear-gradient(170deg,#ebafd8,#f9c0d7 40%,#fde3e2)}
+[data-tema=chuches] .agenda{background:linear-gradient(115deg,#fbd3f1,#fde3e2)}
+[data-tema=chuches] #escena{display:block}
 [data-tema=melocoton] body{background:linear-gradient(175deg,#f5a07f,#f2aa7e 30%,#f5c17a 62%,#f5d67a 82%,#cfe88f)}
 [data-tema=nubes] #panel-temas{background:#5f4590}
 [data-tema=melocoton] #escena,[data-tema=kawaii] #escena,[data-tema=nubes] #escena{display:block}
@@ -87,18 +91,29 @@ form{display:flex;gap:6px;margin-top:8px}
 .borrar{flex:none;width:36px;color:var(--suave);font-size:20px}
 summary{font-size:14px;color:var(--suave);font-weight:600;cursor:pointer;padding:10px 0 2px}
 
-.agenda{display:grid;grid-template-columns:76px 1fr;column-gap:8px}
-.agenda .dia{grid-row:span 2}
-.cita{display:flex;align-items:center;gap:8px}
-.cita div{flex:1;min-width:0;border-left:3px solid var(--agua1);padding-left:10px;margin:5px 0;overflow-wrap:anywhere}
+.agenda{display:grid;grid-template-columns:minmax(0,1fr) 196px;column-gap:10px;align-items:start}
+.agenda .grande{font-size:36px}
+.cita{display:flex;align-items:center}
+.cita div{flex:1;min-width:0;border-left:3px solid var(--agua1);padding-left:8px;margin:5px 0;overflow-wrap:anywhere}
 .cita:nth-child(3n+2) div{border-color:var(--acento)}
 .cita:nth-child(3n) div{border-color:#8aa383}
-.cita b{display:block;font-size:15px}
-.cita span{font-size:13px;color:var(--suave)}
+.cita b{display:block;font-size:14px}
+.cita span{font-size:12px;color:var(--suave)}
+.cita .borrar{width:28px}
+#mes{margin:2px 0 4px;color:var(--acento);text-align:left;padding-left:8px}
+.calendario{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.calendario b{font-size:11px;padding-bottom:4px;color:var(--suave)}
+.calendario button{justify-self:center;position:relative;min-height:28px;border-radius:50%;width:28px;height:28px}
+.calendario .finde{color:var(--suave)}
+.calendario button:disabled{opacity:.4;cursor:default}
+.calendario [aria-current=date]{background:var(--acento);color:var(--sobre);font-weight:700}
+.calendario .con-cita::after{content:"";position:absolute;left:50%;bottom:1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acento)}
+.calendario [aria-current=date].con-cita::after{background:var(--sobre)}
 .agenda details{grid-column:1/-1}
 .agenda form{flex-wrap:wrap}
 .agenda #cita-nombre{flex:1 1 100%}
 .agenda #cita-fecha,.agenda #cita-hora{flex:1}
+@media (max-width:385px){.agenda{grid-template-columns:minmax(0,1fr)}.agenda #mes{margin-top:12px}}
 
 section.agua{grid-column:auto;background:linear-gradient(160deg,var(--agua1),var(--agua2));color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px}
 .anillo{width:104px;height:104px;border-radius:50%;display:grid;place-content:center;background:radial-gradient(closest-side,var(--agua2) 78%,transparent 80%),conic-gradient(#fff var(--p),#ffffff40 0)}
@@ -146,9 +161,9 @@ section.cuenta{grid-column:auto;background:var(--cuenta);display:flex;flex-direc
 <main class="rejilla">
 
 <section class="agenda">
-  <div class="dia"><h2 id="semana"></h2><p class="grande" id="numero"></p><h2 id="planes"></h2></div>
-  <ul id="citas"></ul>
-  <details><summary>Añadir cita</summary>
+  <div><h2 id="semana"></h2><p class="grande" id="numero"></p><h2 id="planes"></h2><ul id="citas"></ul></div>
+  <div><h2 id="mes"></h2><div class="calendario" id="calendario"></div></div>
+  <details id="anadir-cita"><summary>Añadir cita</summary>
     <form id="nueva-cita"><input id="cita-nombre" aria-label="Cita" placeholder="Cita (y lugar)" maxlength="60" required><input id="cita-fecha" type="date" aria-label="Día" required><input id="cita-hora" type="time" aria-label="Hora" required><button class="mas" aria-label="Añadir cita">+</button></form>
   </details>
 </section>
@@ -234,7 +249,7 @@ function borrarConAviso(texto, alBorrar) {
   relojAviso = setTimeout(() => aviso.hidden = true, 6000);
 }
 
-const TEMAS = [["rosa", "Rosa", "#fbe3e6", "#3a1d45"], ["cielo", "Azul cielo", "#e4f1fd", "#173a63"], ["salvia", "Salvia", "#edf3e8", "#2f4a38"], ["arena", "Arena", "#f7f3ee", "#2b2521"], ["noche", "Noche", "#2a2033", "#d9bdf0"], ["tokio", "Tokio", "#201640", "#ff5fa2"], ["paris", "París", "#f8f1e7", "#1f2a52"], ["santorini", "Santorini", "#ffffff", "#0d4f8b"], ["y2k", "Años 2000", "#f8c6ee", "#a98be0"], ["panel", "Azul oscuro", "#1c1c22", "#1f6fe5"], ["holo", "Holográfico", "#ffd5f0", "#b9e8ff"], ["esmeralda", "Esmeralda", "#ffffff", "#03906a"], ["lima", "Lima", "#f6ee4e", "#5d6100"], ["melocoton", "Melocotón", "#f5a07f", "#f5d67a"], ["kawaii", "Rosa cuqui", "#fbe8f1", "#d9667f"], ["nubes", "Nubes lila", "#ceb9f4", "#725396"], ["pradera", "Pradera", "#cfe8d4", "#c65f2e"], ["desierto", "Desierto", "#fbe7cc", "#c2602f"]];
+const TEMAS = [["rosa", "Rosa", "#fbe3e6", "#3a1d45"], ["cielo", "Azul cielo", "#e4f1fd", "#173a63"], ["salvia", "Salvia", "#edf3e8", "#2f4a38"], ["arena", "Arena", "#f7f3ee", "#2b2521"], ["noche", "Noche", "#2a2033", "#d9bdf0"], ["tokio", "Tokio", "#201640", "#ff5fa2"], ["paris", "París", "#f8f1e7", "#1f2a52"], ["santorini", "Santorini", "#ffffff", "#0d4f8b"], ["y2k", "Años 2000", "#f8c6ee", "#a98be0"], ["panel", "Azul oscuro", "#1c1c22", "#1f6fe5"], ["holo", "Holográfico", "#ffd5f0", "#b9e8ff"], ["esmeralda", "Esmeralda", "#ffffff", "#03906a"], ["lima", "Lima", "#f6ee4e", "#5d6100"], ["melocoton", "Melocotón", "#f5a07f", "#f5d67a"], ["kawaii", "Rosa cuqui", "#fbe8f1", "#d9667f"], ["nubes", "Nubes lila", "#ceb9f4", "#725396"], ["pradera", "Pradera", "#cfe8d4", "#c65f2e"], ["desierto", "Desierto", "#fbe7cc", "#c2602f"], ["chuches", "Chuches", "#f9c0d7", "#719ab9"]];
 function dibujarTokio() {
   let semilla = 7;
   const azar = (a, b) => a + (semilla = semilla * 16807 % 2147483647) / 2147483647 * (b - a);
@@ -272,7 +287,7 @@ function dibujarTokio() {
 }
 
 function dibujarPaisaje(tema) {
-  const nombres = { melocoton: "Perritos y un osito", kawaii: "Conejito y gatito", nubes: "Nubes y mariposas", tokio: "Calle de Tokio con cerezos en flor", pradera: "Pradera con flores", desierto: "Desierto con molino y cactus" };
+  const nombres = { chuches: "Nubecitas con cara, cubitos de hielo y cerezas", melocoton: "Perritos y un osito", kawaii: "Conejito y gatito", nubes: "Nubes y mariposas", tokio: "Calle de Tokio con cerezos en flor", pradera: "Pradera con flores", desierto: "Desierto con molino y cactus" };
   if (!nombres[tema]) return;
   $("escena").setAttribute("aria-label", nombres[tema]);
   if (tema === "tokio") return dibujarTokio();
@@ -291,7 +306,16 @@ function dibujarPaisaje(tema) {
     return a + e(x, y, 36, 32, pelo) + c(x - 13, y - 3, 4, cara) + c(x + 13, y - 3, 4, cara) + e(x, y + 9, 5, 3.5, orejas === "gato" ? "#f4a9bc" : "#3b2a25") + e(x - 22, y + 9, 6, 4, "#f7a5a5") + e(x + 22, y + 9, 6, 4, "#f7a5a5") + e(x - 16, y + 78, 11, 7, pelo) + e(x + 16, y + 78, 11, 7, pelo);
   };
   const corazon = (x, y, t, color) => `<path transform="translate(${x} ${y}) scale(${t})" fill="${color}" d="M0 6C-12-2-9-12-3-10Q0-9 0-6Q0-9 3-10C9-12 12-2 0 6Z"/>`;
-  if (tema === "melocoton") {
+  if (tema === "chuches") {
+    d = p("M0 0H400V220H0Z", "#f9c0d7") + p("M0 175Q100 145 200 175T400 170V220H0Z", "#fde3e2");
+    // Nubecitas con cara.
+    [[78, 92, 1.15, -10], [215, 148, 1, 6], [330, 72, .95, 12]].forEach(([x, y, t, g]) => d += `<g transform="translate(${x} ${y}) rotate(${g}) scale(${t})">` + [[-24, 6, 20], [-12, -16, 20], [14, -18, 21], [26, 4, 21], [0, 10, 28]].map(([a, b, r]) => c(a, b, r, "#fff")).join("") + c(-11, -1, 3.5, "#4d2142") + c(11, -1, 3.5, "#4d2142") + `<path d="M-5 9q5 5 10 0" fill="none" stroke="#4d2142" stroke-width="2.5" stroke-linecap="round"/>` + e(-22, 8, 6, 4, "#f590b6") + e(22, 8, 6, 4, "#f590b6") + "</g>");
+    // Cubitos de hielo.
+    [[150, 62, 1, 15], [272, 112, .85, -18], [44, 170, .9, -12], [362, 160, 1.05, 20], [128, 162, .7, 28]].forEach(([x, y, t, g]) => d += `<g transform="translate(${x} ${y}) rotate(${g}) scale(${t})"><rect x="-18" y="-18" width="36" height="36" rx="10" fill="#bfe6f5" stroke="#fff" stroke-width="4"/><path d="M-10 0v-6q0-4 4-4h6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`);
+    // Cerezas.
+    [[228, 50], [152, 122], [305, 165]].forEach(([x, y]) => d += `<path d="M${x - 8} ${y}Q${x - 2} ${y - 20} ${x + 8} ${y - 22}Q${x + 6} ${y - 10} ${x + 9} ${y + 3}" fill="none" stroke="#4f9a7c" stroke-width="2.5"/>` + c(x - 8, y + 4, 9, "#e8607f") + c(x + 9, y + 7, 9, "#c92a7c") + c(x - 11, y + 1, 2.5, "#fff") + c(x + 6, y + 4, 2.5, "#fff"));
+    [[24, 36], [190, 100], [386, 112], [260, 26], [98, 30]].forEach(([x, y]) => d += p(`M${x} ${y - 9}q2 7 9 9q-7 2-9 9q-2-7-9-9q7-2 9-9Z`, "#fff"));
+  } else if (tema === "melocoton") {
     d = p("M0 0H400V220H0Z", "#f9dce1") + p("M0 170Q200 140 400 170V220H0Z", "#bfe39a") + animal(80, 100, "#b98262", "perro") + animal(200, 112, "#d9a679", "oso") + animal(320, 100, "#f4e3cf", "perro") + corazon(140, 40, 1.4, "#e5694f") + corazon(262, 52, 1, "#e5694f");
   } else if (tema === "kawaii") {
     d = p("M0 0H400V220H0Z", "#fbd5e0") + p("M0 180H400V220H0Z", "#fff3e2") + animal(115, 108, "#ffffff", "conejo") + animal(285, 108, "#2d2530", "gato");
@@ -395,6 +419,28 @@ function boton(clase, texto, marcada, alMarcar) {
   return b;
 }
 
+// Mes actual, de lunes a domingo. Al tocar un día se abre el formulario con esa fecha.
+function pintarCalendario(hoy) {
+  const [anio, mes] = hoy.split("-").map(Number), primero = new Date(anio, mes - 1, 1);
+  const hueco = (primero.getDay() + 6) % 7, largo = new Date(anio, mes, 0).getDate();
+  const celdas = [..."LMXJVSD"].map(letra => crear("b", "", letra));
+  for (let i = 0; i < hueco; i++) celdas.push(crear("span"));
+  for (let n = 1; n <= largo; n++) {
+    const dia = diaDe(new Date(anio, mes - 1, n)), b = crear("button", "", n);
+    b.type = "button";
+    const conCita = datos.citas.some(c => c.fecha === dia);
+    b.classList.toggle("con-cita", conCita);
+    b.classList.toggle("finde", (hueco + n - 1) % 7 > 4);
+    if (dia === hoy) b.setAttribute("aria-current", "date");
+    b.setAttribute("aria-label", "Añadir cita el día " + n + (conCita ? " (ya tiene citas)" : ""));
+    b.disabled = dia < hoy;
+    b.onclick = () => { $("anadir-cita").open = true; $("cita-fecha").value = dia; $("cita-nombre").focus(); };
+    celdas.push(b);
+  }
+  $("mes").textContent = primero.toLocaleDateString("es-ES", { month: "long" });
+  $("calendario").replaceChildren(...celdas);
+}
+
 function pintar() {
   const hoy = diaDe(), ahora = new Date();
   ponerFoto();
@@ -416,6 +462,8 @@ function pintar() {
     li.append(texto, botonBorrar(c.nombre, () => datos.citas.splice(datos.citas.indexOf(c), 1)));
     return li;
   }) : [crear("li", "vacio", "Sin citas a la vista")]));
+
+  pintarCalendario(hoy);
 
   const total = datos.tareas.length, quedan = datos.tareas.filter(t => !t.hecha).length;
   $("quedan").textContent = quedan;
