@@ -10,7 +10,7 @@ Organiza tu día a día desde el iPhone: citas, tareas, hábitos, agua y mucho m
 - **Agua** con tu meta diaria.
 - **Cuenta atrás** para lo que estés esperando.
 - **Tu foto.**
-- **Mi perfil** (botón redondo de arriba): nombre, foto, cumpleaños y meta de agua.
+- **Mi perfil** (botón redondo de arriba): tu foto, nombre, nivel, logros, cumpleaños y meta de agua.
 - **Estadísticas**, dentro de Mi perfil:
   - agua de los últimos 7 días y días en que cumpliste la meta,
   - tareas hechas en los últimos 7 días,

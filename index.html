@@ -74,16 +74,32 @@ h1 em{color:var(--acento)}
 header p{color:var(--suave);margin-top:4px;font-size:14px}
 .botones{display:flex;gap:8px;flex:none}
 #abrir-perfil,#avatar{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--linea);background:var(--tarjeta) center/cover;display:grid;place-content:center;font-weight:700;color:var(--acento);font-size:18px}
-#avatar{width:84px;height:84px;font-size:32px;background-color:var(--campo)}
-.retrato{display:flex;flex-direction:column;align-items:center;gap:6px}
-.retrato label,.retrato button{font-size:14px;font-weight:600;color:var(--acento);cursor:pointer;min-height:32px;display:flex;align-items:center}
+#panel-perfil{padding:0 16px 16px;background:var(--tarjeta)}
+[data-tema=panel] #panel-perfil,[data-tema=nubes] #panel-perfil{background:var(--fondo1)}
+.portada{margin:0 -16px 14px;padding:24px 18px 18px;background:linear-gradient(150deg,var(--agua1),var(--agua2));color:#fff;text-align:center;border-radius:0 0 28px 28px}
+.retrato{position:relative;width:104px;margin:0 auto 8px}
+#avatar{width:104px;height:104px;font-size:40px;border:4px solid #fff;background-color:#fff;color:var(--agua2);box-shadow:0 6px 18px #0004}
+.retrato label{position:absolute;right:-2px;bottom:0;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-content:center;box-shadow:0 2px 8px #0004;cursor:pointer}
 .retrato input{position:absolute;opacity:0;width:1px;height:1px}
-.retrato button[hidden]{display:none}
+#perfil-nombre{font:700 28px/1.2 ui-serif,"New York",Georgia,serif;overflow-wrap:anywhere}
+#cumple-texto{font-size:13px;margin-top:2px}
+.nivel{margin-top:14px;background:#00000030;border-radius:16px;padding:10px 14px;text-align:left}
+.nivel b{font-size:14px}
+.nivel span{display:block;height:8px;margin:6px 0;border-radius:4px;background:#ffffff40;overflow:hidden}
+.nivel i{display:block;height:100%;background:#fff}
+.nivel small{display:block;font-size:12px}
+#logros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+#logros li{background:var(--campo);border-radius:16px;padding:10px 4px;text-align:center;font-size:11px;font-weight:600;line-height:1.3}
+#logros i{display:block;font-style:normal;font-size:28px;margin-bottom:4px}
+#logros li.cerrado{color:var(--suave);font-weight:400}
+#logros li.cerrado i{filter:grayscale(1);opacity:.35}
+#quitar-avatar{font-size:14px;font-weight:600;color:var(--acento)}
+#quitar-avatar[hidden]{display:none}
 .campo{display:block;font-size:13px;font-weight:600;color:var(--suave);margin:10px 0}
 .campo input,.campo select{display:block;width:100%;margin-top:4px;color:var(--tinta)}
 select{font:inherit;font-size:16px;background:var(--campo);border:0;border-radius:12px;padding:10px 12px}
-#cumple-texto{font-size:14px;margin-bottom:12px;color:var(--suave)}
-#resumen-perfil{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+#resumen-perfil{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;text-align:center}
+#editar-perfil{margin-bottom:14px}
 #resumen-perfil li{background:var(--campo);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--suave)}
 #resumen-perfil b{display:block;font:600 28px/1.1 ui-serif,"New York",Georgia,serif;color:var(--tinta)}
 #panel-perfil h3{font-size:14px;margin-top:12px}
@@ -204,16 +220,22 @@ section.cuenta{grid-column:auto;background:var(--cuenta);display:flex;flex-direc
 <header><div><h1>Hoy <em>Toca</em></h1><p><b id="saludo"></b> · <span id="fecha"></span></p></div><div class="botones"><button id="abrir-perfil" aria-label="Mi perfil"></button><button id="abrir-temas">Temas</button></div></header>
 <dialog id="panel-temas" aria-label="Temas"><h2>Temas</h2><div id="temas"></div><button class="hecho" id="cerrar-temas">Listo</button></dialog>
 <dialog id="panel-perfil" aria-label="Mi perfil">
-  <h2>Mi perfil</h2>
-  <div class="retrato"><span id="avatar"></span>
-    <label>Cambiar foto<input id="elegir-avatar" type="file" accept="image/*"></label>
-    <button id="quitar-avatar" hidden>Quitar</button></div>
-  <label class="campo">Tu nombre<input id="usuario-nombre" maxlength="24" autocomplete="given-name" placeholder="¿Cómo te llamas?"></label>
-  <label class="campo">Cumpleaños<input id="usuario-cumple" type="date"></label>
-  <label class="campo">Agua al día<select id="usuario-vasos"><option value="6">1,5 litros</option><option value="8">2 litros</option><option value="10">2,5 litros</option><option value="12">3 litros</option></select></label>
-  <p id="cumple-texto"></p>
-  <h2>Cómo vas</h2>
+  <div class="portada">
+    <div class="retrato"><span id="avatar"></span>
+      <label aria-label="Cambiar foto">📷<input id="elegir-avatar" type="file" accept="image/*"></label></div>
+    <p id="perfil-nombre"></p>
+    <p id="cumple-texto"></p>
+    <div class="nivel"><b id="nivel"></b><span><i id="nivel-barra"></i></span><small id="nivel-texto"></small></div>
+  </div>
   <ul id="resumen-perfil"></ul>
+  <h2>Logros <span id="logros-cuenta"></span></h2>
+  <ul id="logros"></ul>
+  <details id="editar-perfil"><summary>Editar perfil</summary>
+    <label class="campo">Tu nombre<input id="usuario-nombre" maxlength="24" autocomplete="given-name" placeholder="¿Cómo te llamas?"></label>
+    <label class="campo">Cumpleaños<input id="usuario-cumple" type="date"></label>
+    <label class="campo">Agua al día<select id="usuario-vasos"><option value="6">1,5 litros</option><option value="8">2 litros</option><option value="10">2,5 litros</option><option value="12">3 litros</option></select></label>
+    <button id="quitar-avatar" hidden>Quitar foto de perfil</button>
+  </details>
   <h2>Estadísticas</h2>
   <h3>Agua · últimos 7 días</h3><p class="nota" id="nota-agua"></p><div class="barras" id="graf-agua"></div>
   <h3>Tareas hechas · últimos 7 días</h3><p class="nota" id="nota-tareas"></p><div class="barras" id="graf-tareas"></div>
@@ -722,12 +744,39 @@ function pintarPerfil(hoy) {
   $("usuario-cumple").value = u.cumple;
   $("usuario-vasos").value = u.vasos;
   $("cumple-texto").textContent = textoCumple(hoy);
+  $("perfil-nombre").textContent = u.nombre || "Tu perfil";
+
+  // Nivel y logros salen de lo que ya está apuntado.
+  const tareas = Object.values(hechas()).reduce((a, b) => a + b, 0);
+  const diasHabitos = datos.habitos.reduce((a, h) => a + h.dias.length, 0);
+  const diasAgua = Object.values(datos.agua).filter(v => v >= u.vasos).length;
+  const mejor = Math.max(0, ...datos.habitos.map(mejorRacha));
+  const puntos = tareas + diasHabitos + diasAgua, nivel = Math.floor(puntos / 20) + 1, faltan = 20 - puntos % 20;
+  $("nivel").textContent = "Nivel " + nivel + " · " + ["Semilla", "Brote", "Flor", "Árbol", "Bosque"][Math.min(nivel - 1, 4)];
+  $("nivel-barra").style.width = puntos % 20 * 5 + "%";
+  $("nivel-texto").textContent = (faltan === 1 ? "Falta 1 punto" : "Faltan " + faltan + " puntos") + " para el siguiente. Suman tareas, hábitos y días con la meta de agua.";
+
   $("resumen-perfil").replaceChildren(...[
-    [Math.max(0, ...datos.habitos.map(racha)), "días de racha actual"],
-    [datos.tareas.filter(t => t.hecha === hoy).length, "tareas hechas hoy"],
-    [datos.citas.length, "citas pendientes"],
-    [((datos.agua[hoy] || 0) / 4).toLocaleString("es-ES"), "litros hoy"]
+    [Math.max(0, ...datos.habitos.map(racha)), "racha actual"],
+    [tareas, "tareas hechas"],
+    [diasHabitos, "hábitos cumplidos"]
   ].map(([n, texto]) => { const li = crear("li"); li.append(crear("b", "", n), texto); return li; }));
+
+  const logros = [
+    ["✅", "Primera tarea", tareas >= 1],
+    ["💧", "Meta de agua", diasAgua >= 1],
+    ["🔥", "3 seguidos", mejor >= 3],
+    ["⭐", "7 seguidos", mejor >= 7],
+    ["🏆", "30 seguidos", mejor >= 30],
+    ["🚀", "50 tareas", tareas >= 50]
+  ];
+  $("logros-cuenta").textContent = "· " + logros.filter(l => l[2]).length + " de " + logros.length;
+  $("logros").replaceChildren(...logros.map(([icono, nombre, logrado]) => {
+    const li = crear("li", logrado ? "" : "cerrado", nombre);
+    li.prepend(crear("i", "", icono));
+    li.setAttribute("aria-label", nombre + (logrado ? ", conseguido" : ", sin conseguir"));
+    return li;
+  }));
 }
 
 function textoSemana(semana) {
@@ -872,7 +921,7 @@ $("cuenta").onsubmit = e => e.preventDefault();
 $("motivo").onchange = e => { datos.motivo = e.target.value; pintar(); };
 $("cuando").onchange = e => { datos.cuando = e.target.value; pintar(); };
 document.addEventListener("visibilitychange", () => { if (!document.hidden) pintar(); });
-$("abrir-perfil").onclick = () => { pintar(); $("panel-perfil").showModal(); };
+$("abrir-perfil").onclick = () => { pintar(); $("editar-perfil").open = !perfil().nombre; $("panel-perfil").showModal(); $("panel-perfil").scrollTop = 0; };
 $("cerrar-perfil").onclick = () => $("panel-perfil").close();
 $("usuario-nombre").onchange = e => { perfil().nombre = e.target.value.trim(); pintar(); };
 $("usuario-cumple").onchange = e => { perfil().cumple = e.target.value; pintar(); };
