@@ -15,7 +15,7 @@
 [data-tema=salvia]{--tinta:#1f2e23;--suave:#5c6e60;--principal:#2f4a38;--acento:#4d7c59;--realce:#f2d583;--fondo1:#edf3e8;--fondo2:#d6e3d2;--tarjeta:#fcfdfa;--campo:#2f4a380d;--linea:#2f4a381a;--agua1:#5a93a0;--agua2:#336672;--cuenta:#f8f1e1;--rachas:#e5eee0}
 [data-tema=arena]{--tinta:#2b2521;--suave:#756a61;--principal:#2b2521;--acento:#a35c38;--realce:#e9b973;--fondo1:#f7f3ee;--fondo2:#ebe3d9;--tarjeta:#fffdfb;--campo:#2b25210d;--linea:#2b25211a;--agua1:#6c7f99;--agua2:#465670;--cuenta:#f6ecdf;--rachas:#efe9e1}
 [data-tema=noche]{color-scheme:dark;--tinta:#f4eef7;--suave:#b5a8bd;--principal:#d9bdf0;--sobre:#23182c;--acento:#e58aae;--realce:#7a3f8f;--fondo1:#1d1524;--fondo2:#120e18;--tarjeta:#2a2033;--campo:#ffffff12;--linea:#ffffff1a;--agua1:#3f5fae;--agua2:#263c75;--cuenta:#342536;--rachas:#2f2442}
-[data-tema=tokio]{--tinta:#1f2247;--suave:#66607f;--principal:#1f2c5c;--acento:#d63a4a;--realce:#ffd98a;--fondo1:#f9b9a0;--fondo2:#fbe0e2;--tarjeta:#fffaf6;--campo:#1f2c5c0d;--linea:#1f2c5c22;--agua1:#2f8fa8;--agua2:#1f4f7c;--cuenta:#ffe1e6;--rachas:#fde9da}
+[data-tema=tokio]{--tinta:#232447;--suave:#67627f;--principal:#243566;--acento:#c6374c;--realce:#ffd98a;--fondo1:#fff0ea;--fondo2:#f8d0d8;--tarjeta:#fffaf7;--campo:#2435660f;--linea:#24356624;--agua1:#3a6ea8;--agua2:#243566;--cuenta:#ffe1e6;--rachas:#fde6dd}
 [data-tema=paris]{--tinta:#3a1f1c;--suave:#80605a;--principal:#8f2f2a;--acento:#c63f30;--realce:#fbc13c;--fondo1:#fff1e6;--fondo2:#f8cfc0;--tarjeta:#fffaf6;--campo:#c63f300f;--linea:#c63f3024;--agua1:#e4604f;--agua2:#a8372c;--cuenta:#ffe4a8;--rachas:#fde0d6}
 [data-tema=paris] #escena,[data-tema=italia] #escena{display:block}
 [data-tema=italia]{--tinta:#14333a;--suave:#577078;--principal:#17607a;--acento:#c14a2c;--realce:#f9b233;--fondo1:#fdf3df;--fondo2:#cde9df;--tarjeta:#fffbf2;--campo:#17607a10;--linea:#17607a24;--agua1:#2b93a0;--agua2:#17557a;--cuenta:#ffe4a8;--rachas:#dff2ea}
@@ -168,7 +168,7 @@ section.cuenta{grid-column:auto;background:var(--cuenta);display:flex;flex-direc
 <header><div><h1>Hoy <em>Toca</em></h1><p><b id="saludo"></b> · <span id="fecha"></span></p></div><button id="abrir-temas">Temas</button></header>
 <dialog id="panel-temas" aria-label="Temas"><h2>Temas</h2><div id="temas"></div><button class="hecho" id="cerrar-temas">Listo</button></dialog>
 <div id="aviso" role="status" hidden><span></span><button>Deshacer</button></div>
-<svg id="escena" viewBox="0 0 400 220" role="img" aria-label="Calle de Tokio con cerezos en flor"></svg>
+<svg id="escena" viewBox="0 0 400 220" role="img" aria-label=""></svg>
 <main class="rejilla">
 
 <section class="reloj" aria-label="Reloj"><p id="hora"></p><p id="dia-reloj"></p></section>
@@ -262,43 +262,7 @@ function borrarConAviso(texto, alBorrar) {
   relojAviso = setTimeout(() => aviso.hidden = true, 6000);
 }
 
-const TEMAS = [["rosa", "Rosa", "#fbe3e6", "#3a1d45"], ["cielo", "Azul cielo", "#e4f1fd", "#173a63"], ["salvia", "Salvia", "#edf3e8", "#2f4a38"], ["arena", "Arena", "#f7f3ee", "#2b2521"], ["noche", "Noche", "#2a2033", "#d9bdf0"], ["tokio", "Tokio", "#201640", "#ff5fa2"], ["paris", "París", "#fbd3a8", "#a8372c"], ["santorini", "Santorini", "#fbd9a5", "#14466b"], ["italia", "Italia", "#fbe0ae", "#17607a"], ["y2k", "Años 2000", "#f8c6ee", "#a98be0"], ["panel", "Azul oscuro", "#1c1c22", "#1f6fe5"], ["holo", "Holográfico", "#ffd5f0", "#b9e8ff"], ["esmeralda", "Esmeralda", "#ffffff", "#03906a"], ["lima", "Lima", "#f6ee4e", "#5d6100"], ["melocoton", "Melocotón", "#f5a07f", "#f5d67a"], ["kawaii", "Rosa cuqui", "#fbe8f1", "#d9667f"], ["nubes", "Nubes lila", "#ceb9f4", "#725396"], ["pradera", "Pradera", "#cfe8d4", "#c65f2e"], ["desierto", "Desierto", "#fbe7cc", "#c2602f"], ["chuches", "Chuches", "#f9c0d7", "#719ab9"], ["fresitas", "Fresitas", "#f2d3da", "#c4466c"]];
-function dibujarTokio() {
-  let semilla = 7;
-  const azar = (a, b) => a + (semilla = semilla * 16807 % 2147483647) / 2147483647 * (b - a);
-  const caja = (x, y, w, h, color, extra = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}" ${extra}/>`;
-  const circulo = (x, y, r, color) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${color}"/>`;
-  let d = `<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7a58f"/><stop offset="1" stop-color="#ffe3c7"/></linearGradient></defs>`;
-  d += caja(0, 0, 400, 220, "url(#cielo)") + circulo(200, 112, 40, "#fff8ec");
-  // Edificios: más altos en los lados, bajando hacia el centro.
-  const alturas = [180, 150, 164, 118, 92, 70];
-  const carteles = ["CAFÉ", "CINE", "SUSHI", "FLOR", "PAN", "TÉ"];
-  [0, 1].forEach(lado => {
-    let x = 0;
-    alturas.forEach((alto, i) => {
-      const w = 40 - i * 4, bx = lado ? 400 - x - w : x, y = 176 - alto;
-      d += caja(bx, y, w - 1, alto, ["#1f2c5c", "#2e3f73", "#3b2f5e"][(i + lado) % 3]);
-      for (let fy = y + 6; fy < 150; fy += 9) for (let fx = bx + 3; fx < bx + w - 6; fx += 7) if (azar(0, 1) > .45) d += caja(fx, fy, 3, 4, "#ffd98a");
-      if (i < 5) {
-        const texto = carteles[(i + lado * 3) % carteles.length], cw = 16 - i, ch = texto.length * cw + 8, cx = bx + w / 2 - cw / 2, cy = y + 16 + azar(0, 14);
-        d += caja(cx, cy, cw, ch, ["#d63a4a", "#f2efe8", "#e8743b", "#1d7f8c"][(i + lado * 2) % 4], 'rx="2"');
-        [...texto].forEach((letra, j) => d += `<text x="${cx + cw / 2}" y="${cy + 4 + cw * (j + .82)}" font-size="${cw - 3}" font-weight="700" text-anchor="middle" fill="${(i + lado * 2) % 4 === 1 ? "#d63a4a" : "#fff"}">${letra}</text>`);
-      }
-      x += w;
-    });
-  });
-  // Calle y paso de cebra.
-  d += caja(0, 176, 400, 44, "#4a3f5c") + `<path d="M178 150h44L330 220H70Z" fill="#2b2a45"/><path d="M200 152v40" stroke="#ffd98a" stroke-width="2" stroke-dasharray="6 5"/>`;
-  for (let x = 108; x < 292; x += 20) d += `<path d="M${x + 6} 196h10l${(x - 196) * .12} 20h-12Z" fill="#f2efe8"/>`;
-  // Cerezos.
-  [[18, 150, 30], [66, 156, 22], [108, 160, 15], [140, 160, 9]].forEach(([x, y, r]) => [x, 400 - x].forEach(cx => {
-    d += caja(cx - r / 12, y + r / 3, r / 6, 184 - y, "#5b3446");
-    for (let i = 0; i < 34; i++) d += circulo(cx + azar(-r, r), y + azar(-r * .6, r * .55), azar(r * .12, r * .3), ["#f9b7cd", "#fbd0dd", "#ef8fb0"][i % 3]);
-  }));
-  for (let i = 0; i < 40; i++) d += circulo(azar(0, 400), azar(20, 215), azar(.8, 2), "#fbc4d6");
-  $("escena").innerHTML = d;
-}
-
+const TEMAS = [["rosa", "Rosa", "#fbe3e6", "#3a1d45"], ["cielo", "Azul cielo", "#e4f1fd", "#173a63"], ["salvia", "Salvia", "#edf3e8", "#2f4a38"], ["arena", "Arena", "#f7f3ee", "#2b2521"], ["noche", "Noche", "#2a2033", "#d9bdf0"], ["tokio", "Tokio", "#ffd3bd", "#243566"], ["paris", "París", "#fbd3a8", "#a8372c"], ["santorini", "Santorini", "#fbd9a5", "#14466b"], ["italia", "Italia", "#fbe0ae", "#17607a"], ["y2k", "Años 2000", "#f8c6ee", "#a98be0"], ["panel", "Azul oscuro", "#1c1c22", "#1f6fe5"], ["holo", "Holográfico", "#ffd5f0", "#b9e8ff"], ["esmeralda", "Esmeralda", "#ffffff", "#03906a"], ["lima", "Lima", "#f6ee4e", "#5d6100"], ["melocoton", "Melocotón", "#f5a07f", "#f5d67a"], ["kawaii", "Rosa cuqui", "#fbe8f1", "#d9667f"], ["nubes", "Nubes lila", "#ceb9f4", "#725396"], ["pradera", "Pradera", "#cfe8d4", "#c65f2e"], ["desierto", "Desierto", "#fbe7cc", "#c2602f"], ["chuches", "Chuches", "#f9c0d7", "#719ab9"], ["fresitas", "Fresitas", "#f2d3da", "#c4466c"]];
 function dibujarSantorini() {
   const p = (d, color) => `<path d="${d}" fill="${color}"/>`;
   const r = (x, y, w, h, color) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}"/>`;
@@ -341,6 +305,54 @@ const formas = {
   arco: (x, y, w, h, color) => `<path d="M${x} ${y + h}V${y + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${y + h}Z" fill="${color}"/>`,
   nube: (x, y, t, color) => `<g transform="translate(${x} ${y}) scale(${t})" fill="${color}"><rect x="-34" y="0" width="80" height="10" rx="5"/><rect x="-14" y="-8" width="44" height="12" rx="6"/></g>`
 };
+
+function dibujarTokio() {
+  const { p, r, c, arco, nube } = formas;
+  let semilla = 7;
+  const azar = (a, b) => a + (semilla = semilla * 16807 % 2147483647) / 2147483647 * (b - a);
+  const texto = (x, y, t, letra, color) => `<text x="${x}" y="${y}" font-size="${t}" font-weight="700" text-anchor="middle" fill="${color}">${letra}</text>`;
+  // Edificio con lado en sombra, ventanas encendidas y cartel vertical.
+  const torre = (x, y, w, h, color, cartel) => {
+    let a = r(x, y, w, h, color) + r(x + w * .72, y, w * .28, h, "#00000022") + r(x - 2, y - 3, w + 4, 5, "#fff3e8");
+    for (let fy = y + 9; fy < y + h - 10; fy += 13) for (let fx = x + 5; fx < x + w - 8; fx += 10) a += r(fx, fy, 5, 7, azar(0, 1) > .4 ? "#ffd98a" : "#ffffff33", 1);
+    if (cartel) {
+      a += r(x + 5, y + 12, 15, cartel.length * 12 + 8, "#fff3e8", 3);
+      [...cartel].forEach((l, i) => a += texto(x + 12.5, y + 26 + i * 12, 11, l, "#c6374c"));
+    }
+    return a;
+  };
+  const cerezo = (x, y, t) => {
+    let a = `<g transform="translate(${x} ${y}) scale(${t})">` + p("M-4 40L-2 6L-14-8L-10-10L0 2L12-12L15-9L3 8L5 40Z", "#6b3548");
+    [[-20, -12, 16], [0, -24, 20], [20, -14, 17], [-6, -8, 16], [12, -2, 13]].forEach(([cx, cy, rr], i) => a += c(cx, cy, rr, i % 2 ? "#f6a9c0" : "#fbc4d3"));
+    for (let i = 0; i < 16; i++) a += c(azar(-28, 28), azar(-36, 6), 2.2, i % 2 ? "#fff0f3" : "#e8799a");
+    return a + "</g>";
+  };
+  // Cielo, sol y nubes.
+  let d = r(0, 0, 400, 300, "#ffd3bd") + r(0, 0, 150, 200, "#243566") + r(150, 0, 10, 200, "#3a6ea8") + c(312, 66, 40, "#e4535f");
+  d += nube(66, 38, 1, "#f2849a") + nube(228, 34, 1.1, "#fff3e8") + nube(360, 108, .9, "#fff3e8") + nube(128, 86, .7, "#ffd3bd");
+  // Monte Fuji y colinas.
+  d += p("M96 200L190 84q12-10 24 0L322 200Z", "#5d6f9f") + p("M202 79q6 0 12 5L322 200H240Z", "#4a5a88") + p("M190 84q12-10 24 0l24 26-12-5-9 12-11-13-12 11-8-12-18 9Z", "#fff6f2");
+  d += p("M0 190Q70 150 150 190T300 184T400 170V240H0Z", "#c9788f");
+  // Pagoda.
+  d += r(347, 92, 4, 26, "#7c2234");
+  [0, 1, 2, 3].forEach(i => { const y = 122 + i * 28, m = 24 + i * 5; d += r(349 - m * .55, y, m * 1.1, 24, "#fff0e4") + arco(344, y + 6, 10, 18, "#7c2234") + p(`M${349 - m - 8} ${y + 2}q${m * .6} -3 ${m * .7} -16h${m * .6 + 16}q${m * .1} 13 ${m * .7} 16l-6 4H${349 - m - 2}Z`, "#a8283f"); });
+  // Río, puente rojo y barca.
+  d += r(0, 232, 400, 68, "#3a6ea8") + r(0, 264, 400, 36, "#2f5a8e");
+  d += p("M140 244q76-42 152 0v8q-76-40-152 0Z", "#c6374c") + [150, 174, 198, 216, 234, 258, 282].map((x, i) => r(x, [224, 214, 209, 208, 209, 214, 224][i], 4, 18, "#8f2036")).join("") + `<path d="M140 228q76-42 152 0" fill="none" stroke="#c6374c" stroke-width="4"/>`;
+  d += p("M300 276h70l-10 12h-50Z", "#6b3548") + p("M320 276v-20q16 8 16 20Z", "#fff3e8");
+  [[180, 262, 40], [236, 282, 52], [130, 292, 34], [372, 262, 24]].forEach(([x, y, w]) => d += r(x, y, w, 3, "#9fc6e6"));
+  // Barrio en primer plano.
+  d += torre(-4, 108, 46, 170, "#3f4a7a", "CINE") + torre(44, 156, 42, 122, "#c6566c", "PAN") + torre(88, 182, 40, 96, "#e8895a", "TÉ");
+  // Puesto de ramen y farolillos.
+  d += r(8, 240, 116, 42, "#fff0e4") + p("M2 242l10-18h108l10 18Z", "#243566") + r(14, 242, 104, 13, "#c6374c") + texto(66, 252, 10, "RAMEN", "#fff6f2") + [20, 46, 72, 98].map(x => r(x, 260, 16, 22, "#8f4a3a", 2)).join("");
+  [8, 124].forEach(x => d += r(x - 1, 244, 2, 8, "#3b1a22") + `<ellipse cx="${x}" cy="262" rx="8" ry="10" fill="#e4535f"/>` + r(x - 5, 251, 10, 3, "#3b1a22") + r(x - 5, 270, 10, 3, "#3b1a22"));
+  d += r(0, 280, 212, 20, "#f4c9b4") + r(0, 280, 212, 4, "#fff3e8");
+  // Torii y cerezos.
+  d += r(152, 232, 8, 50, "#c6374c") + r(196, 232, 8, 50, "#c6374c") + r(146, 240, 64, 6, "#c6374c") + p("M136 222q42 10 84 0l-4 10q-38 8-76 0Z", "#8f2036");
+  d += cerezo(134, 244, .85) + cerezo(214, 250, .7) + cerezo(384, 246, 1);
+  for (let i = 0; i < 26; i++) d += `<ellipse cx="${azar(0, 400).toFixed(0)}" cy="${azar(20, 290).toFixed(0)}" rx="3" ry="1.8" fill="#fbc4d3" transform-origin="center"/>`;
+  $("escena").innerHTML = d;
+}
 
 function dibujarParis() {
   const { p, r, c, arco, nube } = formas;
@@ -409,10 +421,10 @@ function dibujarItalia() {
 }
 
 function dibujarPaisaje(tema) {
-  const nombres = { paris: "París: torre Eiffel, río con puente y casas", italia: "Italia: torre de Pisa, Coliseo, canal y góndola", santorini: "Santorini: casas blancas con cúpulas azules, mar y veleros", fresitas: "Conejito con una tarta de fresas", chuches: "Nubecitas con cara, cubitos de hielo y cerezas", melocoton: "Perritos y un osito", kawaii: "Conejito y gatito", nubes: "Nubes y mariposas", tokio: "Calle de Tokio con cerezos en flor", pradera: "Pradera con flores", desierto: "Desierto con molino y cactus" };
+  const nombres = { paris: "París: torre Eiffel, río con puente y casas", italia: "Italia: torre de Pisa, Coliseo, canal y góndola", santorini: "Santorini: casas blancas con cúpulas azules, mar y veleros", fresitas: "Conejito con una tarta de fresas", chuches: "Nubecitas con cara, cubitos de hielo y cerezas", melocoton: "Perritos y un osito", kawaii: "Conejito y gatito", nubes: "Nubes y mariposas", tokio: "Tokio: monte Fuji, pagoda, puente rojo y cerezos", pradera: "Pradera con flores", desierto: "Desierto con molino y cactus" };
   if (!nombres[tema]) return;
   $("escena").setAttribute("aria-label", nombres[tema]);
-  $("escena").setAttribute("viewBox", ["santorini", "paris", "italia"].includes(tema) ? "0 0 400 300" : "0 0 400 220");
+  $("escena").setAttribute("viewBox", ["santorini", "paris", "italia", "tokio"].includes(tema) ? "0 0 400 300" : "0 0 400 220");
   if (tema === "tokio") return dibujarTokio();
   if (tema === "santorini") return dibujarSantorini();
   if (tema === "paris") return dibujarParis();
