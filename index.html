@@ -17,7 +17,8 @@
 [data-tema=noche]{color-scheme:dark;--tinta:#f4eef7;--suave:#b5a8bd;--principal:#d9bdf0;--sobre:#23182c;--acento:#e58aae;--realce:#7a3f8f;--fondo1:#1d1524;--fondo2:#120e18;--tarjeta:#2a2033;--campo:#ffffff12;--linea:#ffffff1a;--agua1:#3f5fae;--agua2:#263c75;--cuenta:#342536;--rachas:#2f2442}
 [data-tema=tokio]{--tinta:#1f2247;--suave:#66607f;--principal:#1f2c5c;--acento:#d63a4a;--realce:#ffd98a;--fondo1:#f9b9a0;--fondo2:#fbe0e2;--tarjeta:#fffaf6;--campo:#1f2c5c0d;--linea:#1f2c5c22;--agua1:#2f8fa8;--agua2:#1f4f7c;--cuenta:#ffe1e6;--rachas:#fde9da}
 [data-tema=paris]{--tinta:#1f2540;--suave:#666a80;--principal:#1f2a52;--acento:#b04a5e;--realce:#d9b36c;--fondo1:#f8f1e7;--fondo2:#efdfdc;--tarjeta:#fffdf9;--campo:#1f2a520d;--linea:#1f2a521f;--agua1:#6d86b8;--agua2:#394d80;--cuenta:#f7e6e4;--rachas:#eee6dc;--patron:repeating-linear-gradient(90deg,#1f2a5209 0 14px,transparent 14px 28px)}
-[data-tema=santorini]{--tinta:#10304f;--suave:#526e86;--principal:#0d4f8b;--acento:#1672b8;--realce:#f2c14e;--fondo1:#ffffff;--fondo2:#cfe8f7;--tarjeta:#ffffff;--campo:#0d4f8b0d;--linea:#0d4f8b24;--agua1:#2b93c9;--agua2:#0d5b92;--cuenta:#fff4d9;--rachas:#e2f1fa;--patron:radial-gradient(circle at 90% 70px,#f2c14e59 0 46px,transparent 48px)}
+[data-tema=santorini]{--tinta:#102f47;--suave:#55707f;--principal:#14466b;--acento:#c4542c;--realce:#f9c16a;--fondo1:#fdf1dc;--fondo2:#f7d9b5;--tarjeta:#fffaf0;--campo:#14466b0f;--linea:#14466b24;--agua1:#23929c;--agua2:#14566f;--cuenta:#fde0b6;--rachas:#dcefea}
+[data-tema=santorini] #escena{display:block}
 [data-tema=y2k]{--tinta:#33204f;--suave:#765f95;--principal:#4a2f73;--acento:#d63f8c;--realce:#ffd75e;--fondo1:#fbd3ee;--fondo2:#cfe3fb;--tarjeta:#fffafd;--campo:#a98be024;--linea:#4a2f73;--agua1:#9a78dc;--agua2:#6b4cb0;--cuenta:#ffc9e3;--rachas:#e6d3fb}
 [data-tema=panel]{color-scheme:dark;--tinta:#f5f5f7;--suave:#a5a5ae;--principal:#ffffff;--sobre:#101014;--acento:#4c9bff;--realce:#2b6fd6;--fondo1:#0a1430;--fondo2:#05070f;--tarjeta:#1c1c22f2;--campo:#ffffff12;--linea:#ffffff14;--agua1:#2a2a33;--agua2:#1c1c22;--cuenta:#1c1c22f2;--rachas:#1c1c22f2;--patron:radial-gradient(ellipse 90% 45% at 100% 25%,#1f6fe5aa,transparent 70%),radial-gradient(ellipse 80% 40% at 0% 70%,#2b4fd599,transparent 70%),radial-gradient(ellipse 60% 25% at 70% 95%,#0a9be066,transparent 70%)}
 [data-tema=y2k] body{background:radial-gradient(circle,#fff 1.5px,transparent 2px) 0 0/34px 34px,linear-gradient(160deg,var(--fondo1),#e9d6fb 50%,var(--fondo2))}
@@ -259,7 +260,7 @@ function borrarConAviso(texto, alBorrar) {
   relojAviso = setTimeout(() => aviso.hidden = true, 6000);
 }
 
-const TEMAS = [["rosa", "Rosa", "#fbe3e6", "#3a1d45"], ["cielo", "Azul cielo", "#e4f1fd", "#173a63"], ["salvia", "Salvia", "#edf3e8", "#2f4a38"], ["arena", "Arena", "#f7f3ee", "#2b2521"], ["noche", "Noche", "#2a2033", "#d9bdf0"], ["tokio", "Tokio", "#201640", "#ff5fa2"], ["paris", "París", "#f8f1e7", "#1f2a52"], ["santorini", "Santorini", "#ffffff", "#0d4f8b"], ["y2k", "Años 2000", "#f8c6ee", "#a98be0"], ["panel", "Azul oscuro", "#1c1c22", "#1f6fe5"], ["holo", "Holográfico", "#ffd5f0", "#b9e8ff"], ["esmeralda", "Esmeralda", "#ffffff", "#03906a"], ["lima", "Lima", "#f6ee4e", "#5d6100"], ["melocoton", "Melocotón", "#f5a07f", "#f5d67a"], ["kawaii", "Rosa cuqui", "#fbe8f1", "#d9667f"], ["nubes", "Nubes lila", "#ceb9f4", "#725396"], ["pradera", "Pradera", "#cfe8d4", "#c65f2e"], ["desierto", "Desierto", "#fbe7cc", "#c2602f"], ["chuches", "Chuches", "#f9c0d7", "#719ab9"], ["fresitas", "Fresitas", "#f2d3da", "#c4466c"]];
+const TEMAS = [["rosa", "Rosa", "#fbe3e6", "#3a1d45"], ["cielo", "Azul cielo", "#e4f1fd", "#173a63"], ["salvia", "Salvia", "#edf3e8", "#2f4a38"], ["arena", "Arena", "#f7f3ee", "#2b2521"], ["noche", "Noche", "#2a2033", "#d9bdf0"], ["tokio", "Tokio", "#201640", "#ff5fa2"], ["paris", "París", "#f8f1e7", "#1f2a52"], ["santorini", "Santorini", "#fbd9a5", "#14466b"], ["y2k", "Años 2000", "#f8c6ee", "#a98be0"], ["panel", "Azul oscuro", "#1c1c22", "#1f6fe5"], ["holo", "Holográfico", "#ffd5f0", "#b9e8ff"], ["esmeralda", "Esmeralda", "#ffffff", "#03906a"], ["lima", "Lima", "#f6ee4e", "#5d6100"], ["melocoton", "Melocotón", "#f5a07f", "#f5d67a"], ["kawaii", "Rosa cuqui", "#fbe8f1", "#d9667f"], ["nubes", "Nubes lila", "#ceb9f4", "#725396"], ["pradera", "Pradera", "#cfe8d4", "#c65f2e"], ["desierto", "Desierto", "#fbe7cc", "#c2602f"], ["chuches", "Chuches", "#f9c0d7", "#719ab9"], ["fresitas", "Fresitas", "#f2d3da", "#c4466c"]];
 function dibujarTokio() {
   let semilla = 7;
   const azar = (a, b) => a + (semilla = semilla * 16807 % 2147483647) / 2147483647 * (b - a);
@@ -296,11 +297,47 @@ function dibujarTokio() {
   $("escena").innerHTML = d;
 }
 
+function dibujarSantorini() {
+  const p = (d, color) => `<path d="${d}" fill="${color}"/>`;
+  const r = (x, y, w, h, color) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}"/>`;
+  const arco = (x, y, w, h, color) => p(`M${x} ${y + h}V${y + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${y + h}Z`, color);
+  // Casa encalada: fachada clara, lado en sombra, cornisa y huecos con arco.
+  const casa = (x, y, w, h, color = "#fdf1dc", puertas = 2) => {
+    let a = r(x, y, w, h, color) + r(x + w * .72, y, w * .28, h, "#f2c49a") + r(x - 2, y - 3, w + 4, 5, "#fffaf0");
+    for (let i = 0; i < puertas; i++) a += arco(x + 6 + i * (w * .7 - 6) / puertas, y + h * .35, 9, Math.min(h * .5, 20), i % 2 ? "#14466b" : "#c4542c");
+    return a;
+  };
+  const cupula = (x, y, t) => casa(x - t, y, t * 2, t * .8, "#fdf1dc", 2) + p(`M${x - t} ${y - 3}a${t} ${t} 0 0 1 ${t * 2} 0Z`, "#1d6f9c") + p(`M${x} ${y - t - 3}a${t} ${t} 0 0 1 ${t} ${t}h-${t * .45}q0-${t * .7}-${t * .55}-${t}Z`, "#14466b") + r(x - 1, y - t - 14, 2, 11, "#14466b") + r(x - 4, y - t - 11, 8, 2, "#14466b");
+  const nube = (x, y, t, color) => `<g transform="translate(${x} ${y}) scale(${t})" fill="${color}"><rect x="-34" y="0" width="80" height="10" rx="5"/><rect x="-14" y="-8" width="44" height="12" rx="6"/></g>`;
+  const velero = (x, y, t) => `<g transform="translate(${x} ${y}) scale(${t})">` + p("M0-44V0H-22Z", "#fdf1dc") + p("M3-34L20 0H3Z", "#f9c16a") + p("M-26 3H26L18 11H-18Z", "#8f3b2a") + r(-20, 14, 40, 2, "#8fd0c8") + "</g>";
+  // Cielo, sol y nubes.
+  let d = r(0, 0, 400, 300, "#fbd9a5") + r(0, 0, 150, 160, "#14466b") + r(150, 0, 10, 160, "#23929c") + `<circle cx="352" cy="50" r="30" fill="#f08a4b"/>`;
+  d += nube(70, 34, 1, "#f2a25c") + nube(206, 28, 1.1, "#fdf1dc") + nube(292, 70, .9, "#f2a25c") + nube(128, 72, .7, "#fbd9a5");
+  // Montañas y mar.
+  d += p("M120 160L190 92l26 22 34-40 44 52 30-20 76 54Z", "#c4542c") + p("M250 74l44 52 30-20 76 54H296Z", "#9c3f2c");
+  d += r(0, 158, 400, 142, "#23929c") + r(0, 196, 400, 104, "#1b7a8a");
+  [[250, 172, 40], [330, 192, 52], [280, 216, 34], [356, 238, 30], [300, 262, 46]].forEach(([x, y, w]) => d += r(x, y, w, 3, "#8fd0c8"));
+  d += velero(268, 186, .9) + velero(356, 214, 1.15);
+  // Acantilado y pueblo, de atrás hacia delante.
+  d += p("M0 150L70 128l60 40 50 6 40 36 24 8 20 40 26 20v22H0Z", "#d9703c") + p("M180 174l40 36 24 8 20 40 26 20v22H212Z", "#a9462e");
+  d += casa(104, 120, 26, 30) + casa(132, 108, 22, 44, "#fdf1dc", 1) + casa(156, 134, 30, 30, "#fbd9a5") + cupula(62, 130, 18);
+  d += casa(0, 92, 34, 84, "#fbd9a5", 1) + arco(8, 100, 16, 26, "#14466b") + casa(30, 150, 62, 40) + casa(90, 168, 48, 40, "#f9c99b") + cupula(168, 186, 30);
+  d += casa(196, 208, 48, 46) + casa(0, 190, 60, 58) + casa(54, 214, 70, 46, "#fffaf0", 3) + casa(120, 222, 58, 48, "#fbd9a5") + casa(174, 244, 56, 40, "#fffaf0") + cupula(30, 232, 17);
+  // Terrazas, escalera, arco y buganvilla del primer plano.
+  d += r(0, 266, 250, 34, "#fdf1dc") + r(0, 266, 250, 5, "#fffaf0") + arco(20, 276, 24, 24, "#14466b") + arco(196, 278, 20, 22, "#c4542c");
+  for (let i = 0; i < 5; i++) d += r(72 + i * 9, 272 + i * 6, 46, 6, i % 2 ? "#f2c49a" : "#f9d9b0");
+  d += p("M250 300v-30a24 24 0 0 1 48 0v30h-12v-28a12 12 0 0 0-24 0v28Z", "#fdf1dc");
+  [[6, 186], [16, 180], [12, 194], [138, 262], [148, 256], [158, 264], [228, 252], [236, 260]].forEach(([x, y], i) => d += `<circle cx="${x}" cy="${y}" r="7" fill="${i % 2 ? "#d9486a" : "#b8336a"}"/>`);
+  $("escena").innerHTML = d;
+}
+
 function dibujarPaisaje(tema) {
-  const nombres = { fresitas: "Conejito con una tarta de fresas", chuches: "Nubecitas con cara, cubitos de hielo y cerezas", melocoton: "Perritos y un osito", kawaii: "Conejito y gatito", nubes: "Nubes y mariposas", tokio: "Calle de Tokio con cerezos en flor", pradera: "Pradera con flores", desierto: "Desierto con molino y cactus" };
+  const nombres = { santorini: "Santorini: casas blancas con cúpulas azules, mar y veleros", fresitas: "Conejito con una tarta de fresas", chuches: "Nubecitas con cara, cubitos de hielo y cerezas", melocoton: "Perritos y un osito", kawaii: "Conejito y gatito", nubes: "Nubes y mariposas", tokio: "Calle de Tokio con cerezos en flor", pradera: "Pradera con flores", desierto: "Desierto con molino y cactus" };
   if (!nombres[tema]) return;
   $("escena").setAttribute("aria-label", nombres[tema]);
+  $("escena").setAttribute("viewBox", tema === "santorini" ? "0 0 400 300" : "0 0 400 220");
   if (tema === "tokio") return dibujarTokio();
+  if (tema === "santorini") return dibujarSantorini();
   const c = (x, y, r, color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
   const p = (d, color) => `<path d="${d}" fill="${color}"/>`;
   let d;
