@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hoy Toca</title>
+<meta name="theme-color" content="#fff6f8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hoy Toca">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--fondo:#fff6f8;--tarjeta:#fff;--tinta:#3a2340;--suave:#7d6783;--rosa:#b0436a;--azul:#2f6fd0;--lila:#eee3f8;--linea:#3a234022}
+@media(prefers-color-scheme:dark){:root{--fondo:#231a26;--tarjeta:#2f2333;--tinta:#f7e9f4;--suave:#bda9c0;--rosa:#f08aae;--azul:#79aef5;--lila:#3f3049;--linea:#f7e9f422}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:ui-rounded,-apple-system,system-ui,sans-serif;background:var(--fondo);color:var(--tinta);padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 32px);max-width:520px;margin:auto}
+header p{color:var(--suave)}
+header p::first-letter{text-transform:uppercase}
+h1{font-size:34px;margin-bottom:16px}
+h2{font-size:17px;margin-bottom:10px}
+section{background:var(--tarjeta);border-radius:20px;padding:16px;margin-bottom:12px}
+ul{list-style:none}
+li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--linea)}
+li:first-child{border-top:0}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;min-height:44px}
+.marca{flex:1;display:flex;align-items:center;gap:10px;text-align:left;font-weight:600}
+.marca::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--tinta)}
+.marca[aria-pressed=true]{color:var(--suave);font-weight:400}
+.marca[aria-pressed=true]::before{content:"✓";border-color:var(--rosa);background:var(--rosa);color:var(--fondo);text-align:center;line-height:20px;font-weight:700}
+.racha{color:var(--rosa);font-size:14px;white-space:nowrap}
+.borrar{width:44px;color:var(--suave);font-size:20px}
+form{display:flex;gap:8px;margin-top:10px}
+input{flex:1;min-width:0;background:var(--lila);border:0;border-radius:14px;padding:10px 14px;font-size:16px}
+.mas{background:var(--tinta);color:var(--fondo);border-radius:14px;min-width:48px;font-weight:700}
+.vasos{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.vasos i{width:22px;height:28px;border-radius:4px 4px 10px 10px;background:var(--linea)}
+.vasos i.lleno{background:var(--azul)}
+.fila{display:flex;gap:8px}
+.ancho{flex:1;background:var(--azul);color:var(--fondo);border-radius:14px;font-weight:700}
+.quitar{background:var(--lila);border-radius:14px;padding:0 16px}
+#dias{font-size:34px;font-weight:700}
+.vacio{color:var(--suave);padding:8px 0}
+</style>
+</head>
+<body>
+<header><p id="fecha"></p><h1>Hoy Toca</h1></header>
+
+<section>
+  <h2 id="resumen">Tareas</h2>
+  <ul id="tareas"></ul>
+  <form id="nueva-tarea"><input aria-label="Nueva tarea" placeholder="Nueva tarea" maxlength="100"><button class="mas" aria-label="Añadir tarea">+</button></form>
+</section>
+
+<section>
+  <h2>Hábitos</h2>
+  <ul id="habitos"></ul>
+  <form id="nuevo-habito"><input aria-label="Nuevo hábito" placeholder="Nuevo hábito" maxlength="60"><button class="mas" aria-label="Añadir hábito">+</button></form>
+</section>
+
+<section>
+  <h2 id="agua-titulo">Agua</h2>
+  <div class="vasos" id="vasos" aria-hidden="true"></div>
+  <div class="fila"><button class="ancho" id="beber">+ 1 vaso</button><button class="quitar" id="quitar">Deshacer</button></div>
+</section>
+
+<section>
+  <h2>Cuenta atrás</h2>
+  <p id="dias"></p>
+  <form id="cuenta"><input id="motivo" aria-label="Qué esperas" placeholder="¿Qué esperas?" maxlength="40"><input id="cuando" type="date" aria-label="Fecha"></form>
+</section>
+
+<script>
+const CLAVE = "hoytoca", META = 8;
+const diaDe = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const sumar = (dia, n) => { const d = new Date(dia + "T12:00"); d.setDate(d.getDate() + n); return diaDe(d); };
+
+let datos;
+try { datos = JSON.parse(localStorage.getItem(CLAVE)); } catch {}
+datos = Object.assign({ tareas: [], habitos: [{ nombre: "Estirar", dias: [] }], agua: {}, motivo: "", cuando: "" }, datos);
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch {} };
+const $ = id => document.getElementById(id);
+
+function racha(h) {
+  let dia = diaDe(), n = 0;
+  if (!h.dias.includes(dia)) dia = sumar(dia, -1);
+  while (h.dias.includes(dia)) { n++; dia = sumar(dia, -1); }
+  return n;
+}
+
+function fila(texto, marcada, alMarcar, alBorrar, extra) {
+  const li = document.createElement("li"), marca = document.createElement("button"), x = document.createElement("button");
+  marca.className = "marca"; marca.textContent = texto; marca.setAttribute("aria-pressed", marcada);
+  marca.onclick = () => { alMarcar(); pintar(); };
+  x.className = "borrar"; x.textContent = "×"; x.setAttribute("aria-label", "Borrar " + texto);
+  x.onclick = () => { if (confirm("¿Borrar «" + texto + "»?")) { alBorrar(); pintar(); } };
+  li.append(marca);
+  if (extra) { const s = document.createElement("span"); s.className = "racha"; s.textContent = extra; li.append(s); }
+  li.append(x);
+  return li;
+}
+
+function vacio(texto) { const li = document.createElement("li"); li.className = "vacio"; li.textContent = texto; return li; }
+
+function pintar() {
+  const hoy = diaDe();
+  // Las tareas hechas en días anteriores desaparecen; las pendientes se quedan.
+  datos.tareas = datos.tareas.filter(t => !t.hecha || t.hecha === hoy);
+  guardar();
+  $("fecha").textContent = new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+
+  const quedan = datos.tareas.filter(t => !t.hecha).length;
+  $("resumen").textContent = !datos.tareas.length ? "Tareas" : quedan === 0 ? "Todo hecho" : quedan === 1 ? "Queda 1 tarea" : "Quedan " + quedan + " tareas";
+  $("tareas").replaceChildren(...(datos.tareas.length ? datos.tareas.map((t, i) =>
+    fila(t.nombre, !!t.hecha, () => t.hecha = t.hecha ? "" : hoy, () => datos.tareas.splice(i, 1))) : [vacio("¿Qué toca hoy?")]));
+
+  $("habitos").replaceChildren(...datos.habitos.map((h, i) => {
+    const n = racha(h);
+    return fila(h.nombre, h.dias.includes(hoy),
+      () => h.dias = h.dias.includes(hoy) ? h.dias.filter(d => d !== hoy) : [...h.dias, hoy],
+      () => datos.habitos.splice(i, 1),
+      n ? "🔥 " + n + (n === 1 ? " día" : " días") : "");
+  }));
+
+  const vasos = datos.agua[hoy] || 0;
+  $("agua-titulo").textContent = "Agua: " + vasos + " de " + META + " vasos";
+  $("vasos").replaceChildren(...Array.from({ length: META }, (_, i) => { const v = document.createElement("i"); if (i < vasos) v.className = "lleno"; return v; }));
+  $("quitar").disabled = !vasos;
+
+  $("motivo").value = datos.motivo;
+  $("cuando").value = datos.cuando;
+  let texto = "Pon una fecha";
+  if (datos.cuando) {
+    const n = Math.round((Date.parse(datos.cuando) - Date.parse(hoy)) / 86400000);
+    texto = n > 1 ? n + " días" : n === 1 ? "Mañana" : n === 0 ? "¡Es hoy!" : "Ya pasó";
+  }
+  $("dias").textContent = texto;
+}
+
+function alEnviar(id, anadir) {
+  $(id).onsubmit = e => {
+    e.preventDefault();
+    const campo = e.target.querySelector("input"), nombre = campo.value.trim();
+    if (!nombre) return;
+    anadir(nombre); campo.value = ""; pintar();
+  };
+}
+alEnviar("nueva-tarea", nombre => datos.tareas.push({ nombre, hecha: "" }));
+alEnviar("nuevo-habito", nombre => datos.habitos.push({ nombre, dias: [] }));
+$("beber").onclick = () => { const h = diaDe(); datos.agua[h] = (datos.agua[h] || 0) + 1; pintar(); };
+$("quitar").onclick = () => { const h = diaDe(); if (datos.agua[h]) datos.agua[h]--; pintar(); };
+$("cuenta").onsubmit = e => e.preventDefault();
+$("motivo").onchange = e => { datos.motivo = e.target.value; pintar(); };
+$("cuando").onchange = e => { datos.cuando = e.target.value; pintar(); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pintar(); });
+pintar();
+</script>
+</body>
+</html>
