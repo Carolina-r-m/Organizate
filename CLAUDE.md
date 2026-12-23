@@ -20,7 +20,7 @@ App para organizar el día a día: citas, tareas, hábitos con racha, agua, cuen
 
 - Cada tema es un bloque `[data-tema=...]` de variables CSS y una línea en la lista `TEMAS`.
 - El panel los agrupa por posición en esa lista (ciudades, paisajes, estilos y colores): al añadir o quitar uno, revisa los `slice` de `ponerTema`.
-- Los dibujos de cabecera se generan en `dibujarPaisaje` y `dibujarTokio`.
+- Los dibujos de cabecera se generan en `dibujarPaisaje` (paisajes sencillos) y en `dibujarTokio`, `dibujarParis`, `dibujarSantorini` y `dibujarItalia`.
 
 ## Antes de subir cambios
 
