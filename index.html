@@ -41,6 +41,14 @@
 [data-tema=chuches] body{background:radial-gradient(circle,#ffffffb3 2.5px,transparent 3px) 0 0/42px 42px,linear-gradient(170deg,#ebafd8,#f9c0d7 40%,#fde3e2)}
 [data-tema=chuches] .agenda{background:linear-gradient(115deg,#fbd3f1,#fde3e2)}
 [data-tema=chuches] #escena{display:block}
+[data-tema=fresitas]{--tinta:#4f2a35;--suave:#8a5966;--principal:#b4496a;--acento:#c4466c;--realce:#ffe3a8;--fondo1:#f0dcde;--fondo2:#f2d3da;--tarjeta:#fffafa;--campo:#d9829a24;--linea:#d9829a5c;--agua1:#d98a9f;--agua2:#b4587a;--cuenta:#fbe0e7;--rachas:#f9e6ea}
+[data-tema=fresitas] body{background:repeating-linear-gradient(90deg,#d9829a33 0 3px,transparent 3px 34px),repeating-linear-gradient(0deg,#d9829a33 0 3px,transparent 3px 34px),linear-gradient(170deg,#f0dcde,#f2d3da)}
+[data-tema=fresitas] header{background:var(--tarjeta);border-radius:22px;padding:12px 14px;margin-inline:0}
+[data-tema=fresitas] #escena{display:block}
+.reloj{display:none;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(135deg,#fbd9e4,#fdeef2)}
+[data-tema=chuches] .reloj,[data-tema=fresitas] .reloj{display:flex}
+#hora{font:700 62px/1 ui-serif,"New York",Georgia,serif;font-variant-numeric:tabular-nums;color:#d6487e;letter-spacing:-.02em}
+.reloj p:last-child{text-align:right;font-size:14px;font-weight:600;color:var(--suave);text-transform:capitalize}
 [data-tema=melocoton] body{background:linear-gradient(175deg,#f5a07f,#f2aa7e 30%,#f5c17a 62%,#f5d67a 82%,#cfe88f)}
 [data-tema=nubes] #panel-temas{background:#5f4590}
 [data-tema=melocoton] #escena,[data-tema=kawaii] #escena,[data-tema=nubes] #escena{display:block}
@@ -160,6 +168,8 @@ section.cuenta{grid-column:auto;background:var(--cuenta);display:flex;flex-direc
 <svg id="escena" viewBox="0 0 400 220" role="img" aria-label="Calle de Tokio con cerezos en flor"></svg>
 <main class="rejilla">
 
+<section class="reloj" aria-label="Reloj"><p id="hora"></p><p id="dia-reloj"></p></section>
+
 <section class="agenda">
   <div><h2 id="semana"></h2><p class="grande" id="numero"></p><h2 id="planes"></h2><ul id="citas"></ul></div>
   <div><h2 id="mes"></h2><div class="calendario" id="calendario"></div></div>
@@ -249,7 +259,7 @@ function borrarConAviso(texto, alBorrar) {
   relojAviso = setTimeout(() => aviso.hidden = true, 6000);
 }
 
-const TEMAS = [["rosa", "Rosa", "#fbe3e6", "#3a1d45"], ["cielo", "Azul cielo", "#e4f1fd", "#173a63"], ["salvia", "Salvia", "#edf3e8", "#2f4a38"], ["arena", "Arena", "#f7f3ee", "#2b2521"], ["noche", "Noche", "#2a2033", "#d9bdf0"], ["tokio", "Tokio", "#201640", "#ff5fa2"], ["paris", "París", "#f8f1e7", "#1f2a52"], ["santorini", "Santorini", "#ffffff", "#0d4f8b"], ["y2k", "Años 2000", "#f8c6ee", "#a98be0"], ["panel", "Azul oscuro", "#1c1c22", "#1f6fe5"], ["holo", "Holográfico", "#ffd5f0", "#b9e8ff"], ["esmeralda", "Esmeralda", "#ffffff", "#03906a"], ["lima", "Lima", "#f6ee4e", "#5d6100"], ["melocoton", "Melocotón", "#f5a07f", "#f5d67a"], ["kawaii", "Rosa cuqui", "#fbe8f1", "#d9667f"], ["nubes", "Nubes lila", "#ceb9f4", "#725396"], ["pradera", "Pradera", "#cfe8d4", "#c65f2e"], ["desierto", "Desierto", "#fbe7cc", "#c2602f"], ["chuches", "Chuches", "#f9c0d7", "#719ab9"]];
+const TEMAS = [["rosa", "Rosa", "#fbe3e6", "#3a1d45"], ["cielo", "Azul cielo", "#e4f1fd", "#173a63"], ["salvia", "Salvia", "#edf3e8", "#2f4a38"], ["arena", "Arena", "#f7f3ee", "#2b2521"], ["noche", "Noche", "#2a2033", "#d9bdf0"], ["tokio", "Tokio", "#201640", "#ff5fa2"], ["paris", "París", "#f8f1e7", "#1f2a52"], ["santorini", "Santorini", "#ffffff", "#0d4f8b"], ["y2k", "Años 2000", "#f8c6ee", "#a98be0"], ["panel", "Azul oscuro", "#1c1c22", "#1f6fe5"], ["holo", "Holográfico", "#ffd5f0", "#b9e8ff"], ["esmeralda", "Esmeralda", "#ffffff", "#03906a"], ["lima", "Lima", "#f6ee4e", "#5d6100"], ["melocoton", "Melocotón", "#f5a07f", "#f5d67a"], ["kawaii", "Rosa cuqui", "#fbe8f1", "#d9667f"], ["nubes", "Nubes lila", "#ceb9f4", "#725396"], ["pradera", "Pradera", "#cfe8d4", "#c65f2e"], ["desierto", "Desierto", "#fbe7cc", "#c2602f"], ["chuches", "Chuches", "#f9c0d7", "#719ab9"], ["fresitas", "Fresitas", "#f2d3da", "#c4466c"]];
 function dibujarTokio() {
   let semilla = 7;
   const azar = (a, b) => a + (semilla = semilla * 16807 % 2147483647) / 2147483647 * (b - a);
@@ -287,7 +297,7 @@ function dibujarTokio() {
 }
 
 function dibujarPaisaje(tema) {
-  const nombres = { chuches: "Nubecitas con cara, cubitos de hielo y cerezas", melocoton: "Perritos y un osito", kawaii: "Conejito y gatito", nubes: "Nubes y mariposas", tokio: "Calle de Tokio con cerezos en flor", pradera: "Pradera con flores", desierto: "Desierto con molino y cactus" };
+  const nombres = { fresitas: "Conejito con una tarta de fresas", chuches: "Nubecitas con cara, cubitos de hielo y cerezas", melocoton: "Perritos y un osito", kawaii: "Conejito y gatito", nubes: "Nubes y mariposas", tokio: "Calle de Tokio con cerezos en flor", pradera: "Pradera con flores", desierto: "Desierto con molino y cactus" };
   if (!nombres[tema]) return;
   $("escena").setAttribute("aria-label", nombres[tema]);
   if (tema === "tokio") return dibujarTokio();
@@ -306,7 +316,15 @@ function dibujarPaisaje(tema) {
     return a + e(x, y, 36, 32, pelo) + c(x - 13, y - 3, 4, cara) + c(x + 13, y - 3, 4, cara) + e(x, y + 9, 5, 3.5, orejas === "gato" ? "#f4a9bc" : "#3b2a25") + e(x - 22, y + 9, 6, 4, "#f7a5a5") + e(x + 22, y + 9, 6, 4, "#f7a5a5") + e(x - 16, y + 78, 11, 7, pelo) + e(x + 16, y + 78, 11, 7, pelo);
   };
   const corazon = (x, y, t, color) => `<path transform="translate(${x} ${y}) scale(${t})" fill="${color}" d="M0 6C-12-2-9-12-3-10Q0-9 0-6Q0-9 3-10C9-12 12-2 0 6Z"/>`;
-  if (tema === "chuches") {
+  if (tema === "fresitas") {
+    d = p("M0 0H400V220H0Z", "#f4bccb") + p("M0 182H400V220H0Z", "#fdeef0") + animal(125, 104, "#fbd6de", "conejo");
+    // Tarta con tres fresas.
+    d += `<rect x="196" y="140" width="150" height="50" rx="14" fill="#fbe9b8"/><rect x="196" y="132" width="150" height="26" rx="13" fill="#fffaf5"/>`;
+    [222, 270, 318].forEach(x => d += p(`M${x - 20} 116q0-14 20-12q20-2 20 12q-4 20-20 28q-16-8-20-28Z`, "#d9486a") + p(`M${x} 106l-11-5 9-1 2-9 3 9 9 1Z`, "#5f9a6c") + [[-8, 118], [6, 115], [0, 128], [10, 126], [-11, 129]].map(([a, b]) => c(x + a, b, 1.6, "#ffe3a8")).join(""));
+    // Cartel.
+    d += `<g transform="rotate(-6 312 54)"><rect x="252" y="30" width="120" height="48" rx="8" fill="#b4587a"/><text x="312" y="63" font-family="ui-rounded,cursive" font-size="28" font-weight="700" font-style="italic" text-anchor="middle" fill="#fff">Suerte</text></g>`;
+    [[40, 44, 1.5], [222, 40, 1], [376, 118, 1.2], [44, 150, .9]].forEach(([x, y, t]) => d += corazon(x, y, t, "#d9667f"));
+  } else if (tema === "chuches") {
     d = p("M0 0H400V220H0Z", "#f9c0d7") + p("M0 175Q100 145 200 175T400 170V220H0Z", "#fde3e2");
     // Nubecitas con cara.
     [[78, 92, 1.15, -10], [215, 148, 1, 6], [330, 72, .95, 12]].forEach(([x, y, t, g]) => d += `<g transform="translate(${x} ${y}) rotate(${g}) scale(${t})">` + [[-24, 6, 20], [-12, -16, 20], [14, -18, 21], [26, 4, 21], [0, 10, 28]].map(([a, b, r]) => c(a, b, r, "#fff")).join("") + c(-11, -1, 3.5, "#4d2142") + c(11, -1, 3.5, "#4d2142") + `<path d="M-5 9q5 5 10 0" fill="none" stroke="#4d2142" stroke-width="2.5" stroke-linecap="round"/>` + e(-22, 8, 6, 4, "#f590b6") + e(22, 8, 6, 4, "#f590b6") + "</g>");
@@ -441,9 +459,17 @@ function pintarCalendario(hoy) {
   $("calendario").replaceChildren(...celdas);
 }
 
+function pintarReloj() {
+  const ahora = new Date();
+  $("hora").textContent = ahora.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+  $("dia-reloj").textContent = ahora.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "short" });
+}
+setInterval(pintarReloj, 5000);
+
 function pintar() {
   const hoy = diaDe(), ahora = new Date();
   ponerFoto();
+  pintarReloj();
   $("saludo").textContent = ahora.getHours() < 6 ? "Buenas noches" : ahora.getHours() < 14 ? "Buenos días" : ahora.getHours() < 21 ? "Buenas tardes" : "Buenas noches";
   // Las tareas hechas y las citas de días anteriores desaparecen.
   datos.tareas = datos.tareas.filter(t => !t.hecha || t.hecha === hoy);
