@@ -72,6 +72,31 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 h1{font:700 30px/1.1 ui-serif,"New York",Georgia,serif;letter-spacing:-.01em}
 h1 em{color:var(--acento)}
 header p{color:var(--suave);margin-top:4px;font-size:14px}
+.botones{display:flex;gap:8px;flex:none}
+#abrir-perfil,#avatar{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--linea);background:var(--tarjeta) center/cover;display:grid;place-content:center;font-weight:700;color:var(--acento);font-size:18px}
+#avatar{width:84px;height:84px;font-size:32px;background-color:var(--campo)}
+.retrato{display:flex;flex-direction:column;align-items:center;gap:6px}
+.retrato label,.retrato button{font-size:14px;font-weight:600;color:var(--acento);cursor:pointer;min-height:32px;display:flex;align-items:center}
+.retrato input{position:absolute;opacity:0;width:1px;height:1px}
+.retrato button[hidden]{display:none}
+.campo{display:block;font-size:13px;font-weight:600;color:var(--suave);margin:10px 0}
+.campo input,.campo select{display:block;width:100%;margin-top:4px;color:var(--tinta)}
+select{font:inherit;font-size:16px;background:var(--campo);border:0;border-radius:12px;padding:10px 12px}
+#cumple-texto{font-size:14px;margin-bottom:12px;color:var(--suave)}
+#resumen-perfil{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+#resumen-perfil li{background:var(--campo);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--suave)}
+#resumen-perfil b{display:block;font:600 28px/1.1 ui-serif,"New York",Georgia,serif;color:var(--tinta)}
+#panel-perfil h3{font-size:14px;margin-top:12px}
+.nota{font-size:13px;color:var(--suave)}
+.barras{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0 4px}
+.barras div{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--suave)}
+.barras b{color:var(--tinta);font-variant-numeric:tabular-nums}
+.barras span{display:flex;align-items:flex-end;width:100%;max-width:26px;height:72px;margin:2px 0;border-radius:8px;background:var(--campo);overflow:hidden}
+.barras i{display:block;width:100%;background:var(--acento);border-radius:4px 4px 0 0}
+#graf-habitos{margin-bottom:12px}
+#graf-habitos li{margin-top:8px;font-size:14px;overflow-wrap:anywhere}
+#graf-habitos span{display:block;height:8px;margin:4px 0;border-radius:4px;background:var(--campo);overflow:hidden}
+#graf-habitos i{display:block;height:100%;background:var(--acento)}
 #abrir-temas{flex:none;border-radius:22px;background:var(--tarjeta);border:1px solid var(--linea);padding:0 16px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
 #abrir-temas::before{content:"";width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--acento) 50%,var(--principal) 50%)}
 dialog{color:var(--tinta);background:var(--tarjeta);border:0;border-radius:24px;padding:20px;width:min(92vw,400px);margin:auto}
@@ -165,8 +190,25 @@ section.cuenta{grid-column:auto;background:var(--cuenta);display:flex;flex-direc
 </style>
 </head>
 <body>
-<header><div><h1>Hoy <em>Toca</em></h1><p><b id="saludo"></b> · <span id="fecha"></span></p></div><button id="abrir-temas">Temas</button></header>
+<header><div><h1>Hoy <em>Toca</em></h1><p><b id="saludo"></b> · <span id="fecha"></span></p></div><div class="botones"><button id="abrir-perfil" aria-label="Mi perfil"></button><button id="abrir-temas">Temas</button></div></header>
 <dialog id="panel-temas" aria-label="Temas"><h2>Temas</h2><div id="temas"></div><button class="hecho" id="cerrar-temas">Listo</button></dialog>
+<dialog id="panel-perfil" aria-label="Mi perfil">
+  <h2>Mi perfil</h2>
+  <div class="retrato"><span id="avatar"></span>
+    <label>Cambiar foto<input id="elegir-avatar" type="file" accept="image/*"></label>
+    <button id="quitar-avatar" hidden>Quitar</button></div>
+  <label class="campo">Tu nombre<input id="usuario-nombre" maxlength="24" autocomplete="given-name" placeholder="¿Cómo te llamas?"></label>
+  <label class="campo">Cumpleaños<input id="usuario-cumple" type="date"></label>
+  <label class="campo">Agua al día<select id="usuario-vasos"><option value="6">1,5 litros</option><option value="8">2 litros</option><option value="10">2,5 litros</option><option value="12">3 litros</option></select></label>
+  <p id="cumple-texto"></p>
+  <h2>Cómo vas</h2>
+  <ul id="resumen-perfil"></ul>
+  <h2>Estadísticas</h2>
+  <h3>Agua · últimos 7 días</h3><p class="nota" id="nota-agua"></p><div class="barras" id="graf-agua"></div>
+  <h3>Tareas hechas · últimos 7 días</h3><p class="nota" id="nota-tareas"></p><div class="barras" id="graf-tareas"></div>
+  <h3>Hábitos · últimos 30 días</h3><ul id="graf-habitos"></ul>
+  <button class="hecho" id="cerrar-perfil">Listo</button>
+</dialog>
 <div id="aviso" role="status" hidden><span></span><button>Deshacer</button></div>
 <svg id="escena" viewBox="0 0 400 220" role="img" aria-label=""></svg>
 <main class="rejilla">
@@ -182,7 +224,7 @@ section.cuenta{grid-column:auto;background:var(--cuenta);display:flex;flex-direc
 </section>
 
 <section class="agua">
-  <div class="anillo" id="anillo"><b id="litros"></b><span>de 2 litros</span></div>
+  <div class="anillo" id="anillo"><b id="litros"></b><span id="meta"></span></div>
   <div class="fila"><button id="beber">+ 250 ml</button><button id="quitar" aria-label="Deshacer vaso">↶</button></div>
 </section>
 
@@ -222,13 +264,16 @@ section.cuenta{grid-column:auto;background:var(--cuenta);display:flex;flex-direc
 </main>
 
 <script>
-const CLAVE = "hoytoca", META = 8;
+const CLAVE = "hoytoca";
 const diaDe = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const sumar = (dia, n) => { const d = new Date(dia + "T12:00"); d.setDate(d.getDate() + n); return diaDe(d); };
 
 let datos;
 try { datos = JSON.parse(localStorage.getItem(CLAVE)); } catch {}
 datos = Object.assign({ citas: [], tareas: [], habitos: [{ nombre: "Estirar", dias: [] }], agua: {}, motivo: "", cuando: "" }, datos);
+// Los datos guardados antes de tener perfil no traen "usuario".
+const perfil = () => datos.usuario = Object.assign({ nombre: "", avatar: "", cumple: "", vasos: 8 }, datos.usuario);
+const hechas = () => datos.hechas ||= datos.tareas.reduce((h, t) => { if (t.hecha) h[t.hecha] = (h[t.hecha] || 0) + 1; return h; }, {});
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch {} };
 const $ = id => document.getElementById(id);
 
@@ -594,11 +639,85 @@ function pintarReloj() {
 }
 setInterval(pintarReloj, 5000);
 
+function ponerAvatar(e) {
+  const u = perfil(), inicial = u.nombre.trim().charAt(0).toUpperCase() || "☺";
+  e.style.backgroundImage = u.avatar ? `url("${u.avatar}")` : "";
+  e.textContent = u.avatar ? "" : inicial;
+}
+
+function textoCumple(hoy) {
+  const cumple = perfil().cumple;
+  if (!cumple) return "";
+  let proximo = hoy.slice(0, 4) + cumple.slice(4);
+  if (proximo < hoy) proximo = (+hoy.slice(0, 4) + 1) + cumple.slice(4);
+  const faltan = Math.round((Date.parse(proximo) - Date.parse(hoy)) / 86400000);
+  return !faltan ? "🎂 ¡Feliz cumpleaños!" : faltan === 1 ? "🎂 Mañana es tu cumpleaños" : "🎂 Faltan " + faltan + " días para tu cumpleaños";
+}
+
+function mejorRacha(h) {
+  let mejor = 0, seguidos = 0, anterior = "";
+  [...new Set(h.dias)].sort().forEach(dia => {
+    seguidos = anterior && sumar(anterior, 1) === dia ? seguidos + 1 : 1;
+    mejor = Math.max(mejor, seguidos); anterior = dia;
+  });
+  return mejor;
+}
+
+function barras(id, dias, valores, tope, texto) {
+  $(id).replaceChildren(...dias.map((dia, i) => {
+    const col = crear("div"), pista = crear("span"), barra = crear("i");
+    barra.style.height = Math.min(valores[i] / tope, 1) * 100 + "%";
+    pista.append(barra);
+    col.title = dia + ": " + texto(valores[i]);
+    col.append(crear("b", "", valores[i].toLocaleString("es-ES")), pista, new Date(dia + "T12:00").toLocaleDateString("es-ES", { weekday: "narrow" }));
+    return col;
+  }));
+}
+
+function pintarEstadisticas(hoy) {
+  const dias = [6, 5, 4, 3, 2, 1, 0].map(n => sumar(hoy, -n)), meta = perfil().vasos;
+  const vasos = dias.map(d => datos.agua[d] || 0), tareas = dias.map(d => hechas()[d] || 0);
+  barras("graf-agua", dias, vasos.map(v => v / 4), meta / 4, v => v + " litros");
+  const cumplidos = vasos.filter(v => v >= meta).length, total = tareas.reduce((a, b) => a + b, 0);
+  $("nota-agua").textContent = "En litros. Meta cumplida " + cumplidos + (cumplidos === 1 ? " día" : " días") + " de 7.";
+  barras("graf-tareas", dias, tareas, Math.max(1, ...tareas), v => v + " tareas");
+  $("nota-tareas").textContent = total + (total === 1 ? " tarea hecha" : " tareas hechas") + " en la semana.";
+  const mes = Array.from({ length: 30 }, (_, n) => sumar(hoy, -n));
+  $("graf-habitos").replaceChildren(...(datos.habitos.length ? datos.habitos.map(h => {
+    const n = mes.filter(d => h.dias.includes(d)).length, li = crear("li", "", h.nombre), pista = crear("span"), barra = crear("i");
+    barra.style.width = n / 30 * 100 + "%";
+    pista.append(barra);
+    li.append(pista, crear("p", "nota", n + " de 30 días · mejor racha: " + mejorRacha(h)));
+    return li;
+  }) : [crear("li", "nota", "Aún no tienes hábitos.")]));
+}
+
+function pintarPerfil(hoy) {
+  pintarEstadisticas(hoy);
+  const u = perfil();
+  ponerAvatar($("avatar")); ponerAvatar($("abrir-perfil"));
+  $("quitar-avatar").hidden = !u.avatar;
+  $("usuario-nombre").value = u.nombre;
+  $("usuario-cumple").value = u.cumple;
+  $("usuario-vasos").value = u.vasos;
+  $("cumple-texto").textContent = textoCumple(hoy);
+  $("resumen-perfil").replaceChildren(...[
+    [Math.max(0, ...datos.habitos.map(racha)), "días de racha actual"],
+    [datos.tareas.filter(t => t.hecha === hoy).length, "tareas hechas hoy"],
+    [datos.citas.length, "citas pendientes"],
+    [((datos.agua[hoy] || 0) / 4).toLocaleString("es-ES"), "litros hoy"]
+  ].map(([n, texto]) => { const li = crear("li"); li.append(crear("b", "", n), texto); return li; }));
+}
+
 function pintar() {
   const hoy = diaDe(), ahora = new Date();
   ponerFoto();
   pintarReloj();
-  $("saludo").textContent = ahora.getHours() < 6 ? "Buenas noches" : ahora.getHours() < 14 ? "Buenos días" : ahora.getHours() < 21 ? "Buenas tardes" : "Buenas noches";
+  const saludo = ahora.getHours() < 6 ? "Buenas noches" : ahora.getHours() < 14 ? "Buenos días" : ahora.getHours() < 21 ? "Buenas tardes" : "Buenas noches";
+  const { nombre, cumple, vasos: meta } = perfil();
+  const esCumple = cumple && cumple.slice(5) === hoy.slice(5);
+  $("saludo").textContent = (esCumple ? "¡Feliz cumpleaños" : saludo) + (nombre ? ", " + nombre : "") + (esCumple ? "!" : "");
+  hechas();
   // Las tareas hechas y las citas de días anteriores desaparecen.
   datos.tareas = datos.tareas.filter(t => !t.hecha || t.hecha === hoy);
   datos.citas = datos.citas.filter(c => c.fecha >= hoy).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
@@ -626,7 +745,11 @@ function pintar() {
   $("progreso").style.setProperty("--p", (total ? (total - quedan) / total * 100 : 0) + "%");
   $("tareas").replaceChildren(...(total ? datos.tareas.map((t, i) => {
     const li = crear("li");
-    li.append(boton("marca", t.nombre, !!t.hecha, () => t.hecha = t.hecha ? "" : hoy), botonBorrar(t.nombre, () => datos.tareas.splice(i, 1)));
+    li.append(boton("marca", t.nombre, !!t.hecha, () => {
+      const h = hechas(), dia = t.hecha || hoy;
+      h[dia] = Math.max(0, (h[dia] || 0) + (t.hecha ? -1 : 1));
+      t.hecha = t.hecha ? "" : hoy;
+    }), botonBorrar(t.nombre, () => datos.tareas.splice(i, 1)));
     return li;
   }) : [crear("li", "vacio", "¿Qué toca hoy?")]));
 
@@ -642,7 +765,8 @@ function pintar() {
 
   const vasos = datos.agua[hoy] || 0;
   $("litros").textContent = (vasos / 4).toLocaleString("es-ES");
-  $("anillo").style.setProperty("--p", Math.min(vasos / META, 1) * 100 + "%");
+  $("anillo").style.setProperty("--p", Math.min(vasos / meta, 1) * 100 + "%");
+  $("meta").textContent = "de " + (meta / 4).toLocaleString("es-ES") + " litros";
   $("quitar").disabled = !vasos;
 
   $("motivo").value = datos.motivo;
@@ -656,6 +780,7 @@ function pintar() {
   }
   $("dias").textContent = numero;
   $("unidad").textContent = unidad;
+  pintarPerfil(hoy);
 }
 
 function alEnviar(id, anadir) {
@@ -681,6 +806,26 @@ $("cuenta").onsubmit = e => e.preventDefault();
 $("motivo").onchange = e => { datos.motivo = e.target.value; pintar(); };
 $("cuando").onchange = e => { datos.cuando = e.target.value; pintar(); };
 document.addEventListener("visibilitychange", () => { if (!document.hidden) pintar(); });
+$("abrir-perfil").onclick = () => { pintar(); $("panel-perfil").showModal(); };
+$("cerrar-perfil").onclick = () => $("panel-perfil").close();
+$("usuario-nombre").onchange = e => { perfil().nombre = e.target.value.trim(); pintar(); };
+$("usuario-cumple").onchange = e => { perfil().cumple = e.target.value; pintar(); };
+$("usuario-vasos").onchange = e => { perfil().vasos = +e.target.value; pintar(); };
+$("quitar-avatar").onclick = () => { perfil().avatar = ""; pintar(); };
+// La foto de perfil se recorta en cuadrado y se reduce antes de guardarla.
+$("elegir-avatar").onchange = async e => {
+  const archivo = e.target.files[0];
+  e.target.value = "";
+  if (!archivo) return;
+  try {
+    const img = await createImageBitmap(archivo), lado = Math.min(img.width, img.height);
+    const lienzo = document.createElement("canvas");
+    lienzo.width = lienzo.height = 240;
+    lienzo.getContext("2d").drawImage(img, (img.width - lado) / 2, (img.height - lado) / 2, lado, lado, 0, 0, 240, 240);
+    perfil().avatar = lienzo.toDataURL("image/jpeg", .85);
+    pintar();
+  } catch { alert("No he podido abrir esa imagen."); }
+};
 $("abrir-temas").onclick = () => $("panel-temas").showModal();
 $("cerrar-temas").onclick = () => $("panel-temas").close();
 ponerTema();
