@@ -6,7 +6,7 @@ Organiza tu día a día desde el iPhone: citas, tareas, hábitos, agua y mucho m
 
 - **Citas** con calendario del mes. Toca un día para añadir una.
 - **Tareas** del día.
-- **Hábitos** con rachas.
+- **Hábitos** con rachas: elige qué días de la semana toca cada uno (gym los lunes y miércoles, por ejemplo) y mira las dos últimas semanas con su fecha.
 - **Agua** con tu meta diaria.
 - **Cuenta atrás** para lo que estés esperando.
 - **Tu foto.**

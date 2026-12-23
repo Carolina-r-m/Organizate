@@ -182,9 +182,20 @@ section.cuenta{grid-column:auto;background:var(--cuenta);display:flex;flex-direc
 .habito+.habito{border-top:1px solid var(--linea)}
 .arriba{display:flex;align-items:center;gap:10px}
 .arriba .nombre{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
-.cuadros{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}
-.cuadros i{height:18px;border-radius:6px;background:var(--campo)}
-.cuadros i.lleno{background:var(--acento)}
+.cuadros{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:4px 0 8px;text-align:center}
+.cuadros b{font-size:11px;color:var(--suave)}
+.cuadros i{display:grid;place-content:center;height:28px;border-radius:8px;background:var(--campo);font-style:normal;font-size:12px}
+.cuadros i.lleno{background:var(--acento);color:var(--sobre);font-weight:700}
+.cuadros i.libre{background:none;opacity:.45}
+.cuadros i.futuro{opacity:.45}
+.cuadros i.actual{box-shadow:inset 0 0 0 2px var(--principal)}
+.meses{font-size:12px;font-weight:700;color:var(--suave);text-transform:capitalize;margin-top:6px}
+.fichas{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:4px}
+.fichas button{min-height:40px;border-radius:12px;background:var(--campo);font-size:14px;font-weight:700;color:var(--suave)}
+.fichas button[aria-pressed=true]{background:var(--principal);color:var(--sobre)}
+#nuevo-habito{flex-wrap:wrap}
+#nuevo-habito input{flex:1;width:auto}
+#semana-nueva{flex-basis:100%}
 .hecho{width:100%;background:var(--principal);color:var(--sobre);border-radius:22px;font-weight:700}
 .hecho[aria-pressed=true]{background:var(--acento)}
 </style>
@@ -255,7 +266,7 @@ section.cuenta{grid-column:auto;background:var(--cuenta);display:flex;flex-direc
 <section class="habitos">
   <h2>Rachas</h2>
   <ul id="habitos"></ul>
-  <form id="nuevo-habito"><input aria-label="Nuevo hábito" placeholder="Nuevo hábito" maxlength="60"><button class="mas" aria-label="Añadir hábito">+</button></form>
+  <form id="nuevo-habito"><input aria-label="Nuevo hábito" placeholder="Nuevo hábito (gym, leer…)" maxlength="60"><button class="mas" aria-label="Añadir hábito">+</button><div id="semana-nueva"></div></form>
 </section>
 <footer>
   <h2>Copia de seguridad</h2>
@@ -277,10 +288,19 @@ const hechas = () => datos.hechas ||= datos.tareas.reduce((h, t) => { if (t.hech
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch {} };
 const $ = id => document.getElementById(id);
 
+// Días de la semana: 0 es lunes. Un hábito sin "semana" toca todos los días.
+const SEMANA = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
+const posicion = dia => (new Date(dia + "T12:00").getDay() + 6) % 7;
+const toca = (h, dia) => !h.semana || h.semana.includes(posicion(dia));
+
 function racha(h) {
+  const primero = [...h.dias].sort()[0];
   let dia = diaDe(), n = 0;
   if (!h.dias.includes(dia)) dia = sumar(dia, -1);
-  while (h.dias.includes(dia)) { n++; dia = sumar(dia, -1); }
+  for (; primero && dia >= primero; dia = sumar(dia, -1)) {
+    if (h.dias.includes(dia)) n++;
+    else if (toca(h, dia)) break;
+  }
   return n;
 }
 
@@ -655,11 +675,12 @@ function textoCumple(hoy) {
 }
 
 function mejorRacha(h) {
-  let mejor = 0, seguidos = 0, anterior = "";
-  [...new Set(h.dias)].sort().forEach(dia => {
-    seguidos = anterior && sumar(anterior, 1) === dia ? seguidos + 1 : 1;
-    mejor = Math.max(mejor, seguidos); anterior = dia;
-  });
+  const hechos = [...new Set(h.dias)].sort();
+  let mejor = 0, seguidos = 0;
+  for (let dia = hechos[0]; dia && dia <= hechos[hechos.length - 1]; dia = sumar(dia, 1)) {
+    if (h.dias.includes(dia)) mejor = Math.max(mejor, ++seguidos);
+    else if (toca(h, dia)) seguidos = 0;
+  }
   return mejor;
 }
 
@@ -684,10 +705,10 @@ function pintarEstadisticas(hoy) {
   $("nota-tareas").textContent = total + (total === 1 ? " tarea hecha" : " tareas hechas") + " en la semana.";
   const mes = Array.from({ length: 30 }, (_, n) => sumar(hoy, -n));
   $("graf-habitos").replaceChildren(...(datos.habitos.length ? datos.habitos.map(h => {
-    const n = mes.filter(d => h.dias.includes(d)).length, li = crear("li", "", h.nombre), pista = crear("span"), barra = crear("i");
-    barra.style.width = n / 30 * 100 + "%";
+    const n = mes.filter(d => h.dias.includes(d)).length, previstos = mes.filter(d => toca(h, d) || h.dias.includes(d)).length, li = crear("li", "", h.nombre), pista = crear("span"), barra = crear("i");
+    barra.style.width = (previstos ? n / previstos : 0) * 100 + "%";
     pista.append(barra);
-    li.append(pista, crear("p", "nota", n + " de 30 días · mejor racha: " + mejorRacha(h)));
+    li.append(pista, crear("p", "nota", n + " de " + previstos + " días que tocaba · mejor racha: " + mejorRacha(h)));
     return li;
   }) : [crear("li", "nota", "Aún no tienes hábitos.")]));
 }
@@ -707,6 +728,36 @@ function pintarPerfil(hoy) {
     [datos.citas.length, "citas pendientes"],
     [((datos.agua[hoy] || 0) / 4).toLocaleString("es-ES"), "litros hoy"]
   ].map(([n, texto]) => { const li = crear("li"); li.append(crear("b", "", n), texto); return li; }));
+}
+
+function textoSemana(semana) {
+  if (!semana || semana.length === 7) return "Todos los días";
+  const nombres = semana.map(d => SEMANA[d]), texto = nombres.length > 1 ? nombres.slice(0, -1).join(", ") + " y " + nombres.at(-1) : nombres[0];
+  return texto[0].toUpperCase() + texto.slice(1);
+}
+
+// Siete botones para elegir días; siempre queda al menos uno marcado.
+function fichas(elegidos, alCambiar) {
+  const fila = crear("div", "fichas");
+  SEMANA.forEach((nombre, d) => {
+    const b = crear("button", "", "LMXJVSD"[d]);
+    b.type = "button";
+    b.setAttribute("aria-label", nombre);
+    b.setAttribute("aria-pressed", elegidos.includes(d));
+    b.onclick = () => {
+      const nuevos = elegidos.includes(d) ? elegidos.filter(x => x !== d) : [...elegidos, d].sort();
+      if (nuevos.length) alCambiar(nuevos);
+    };
+    fila.append(b);
+  });
+  return fila;
+}
+
+const abiertos = new Set();
+let semanaNueva = [0, 1, 2, 3, 4, 5, 6];
+function pintarSemanaNueva() {
+  $("semana-nueva").replaceChildren(crear("p", "nota", "Días del nuevo hábito: " + textoSemana(semanaNueva).toLowerCase()),
+    fichas(semanaNueva, dias => { semanaNueva = dias; pintarSemanaNueva(); }));
 }
 
 function pintar() {
@@ -756,9 +807,21 @@ function pintar() {
   $("habitos").replaceChildren(...datos.habitos.map((h, i) => {
     const li = crear("li", "habito"), arriba = crear("div", "arriba"), cuadros = crear("div", "cuadros"), n = racha(h), hecho = h.dias.includes(hoy);
     arriba.append(crear("span", "grande", n), crear("span", "nombre", h.nombre + (n === 1 ? " · día seguido" : " · días seguidos")), botonBorrar(h.nombre, () => datos.habitos.splice(i, 1)));
+    // La semana pasada y esta, de lunes a domingo.
+    const lunes = sumar(hoy, -posicion(hoy) - 7), fechas = Array.from({ length: 14 }, (_, d) => sumar(lunes, d));
     cuadros.setAttribute("aria-hidden", "true");
-    for (let d = 13; d >= 0; d--) cuadros.append(crear("i", h.dias.includes(sumar(hoy, -d)) ? "lleno" : ""));
-    li.append(arriba, cuadros, boton("hecho", hecho ? "✓ Hecho hoy" : "Marcar hecho", hecho,
+    SEMANA.forEach((d, j) => cuadros.append(crear("b", "", "LMXJVSD"[j])));
+    fechas.forEach(d => {
+      const clases = [h.dias.includes(d) ? "lleno" : toca(h, d) ? "" : "libre", d === hoy ? "actual" : "", d > hoy ? "futuro" : ""];
+      cuadros.append(crear("i", clases.join(" ").trim(), +d.slice(8)));
+    });
+    const mes = d => new Date(d + "T12:00").toLocaleDateString("es-ES", { month: "long" });
+    const meses = mes(fechas[0]) === mes(fechas[13]) ? mes(hoy) : mes(fechas[0]) + " – " + mes(fechas[13]);
+    const elegir = crear("details"), titulo = crear("summary", "", textoSemana(h.semana));
+    elegir.open = abiertos.has(h);
+    elegir.ontoggle = () => elegir.open ? abiertos.add(h) : abiertos.delete(h);
+    elegir.append(titulo, fichas(h.semana || [0, 1, 2, 3, 4, 5, 6], dias => { h.semana = dias; pintar(); }));
+    li.append(arriba, elegir, crear("p", "meses", meses + " " + fechas[13].slice(0, 4)), cuadros, boton("hecho", hecho ? "✓ Hecho hoy" : toca(h, hoy) ? "Marcar hecho" : "Hoy no toca · marcar igualmente", hecho,
       () => h.dias = hecho ? h.dias.filter(d => d !== hoy) : [...h.dias, hoy]));
     return li;
   }));
@@ -792,7 +855,10 @@ function alEnviar(id, anadir) {
   };
 }
 alEnviar("nueva-tarea", nombre => datos.tareas.push({ nombre, hecha: "" }));
-alEnviar("nuevo-habito", nombre => datos.habitos.push({ nombre, dias: [] }));
+alEnviar("nuevo-habito", nombre => {
+  datos.habitos.push({ nombre, dias: [], semana: semanaNueva });
+  semanaNueva = [0, 1, 2, 3, 4, 5, 6]; pintarSemanaNueva();
+});
 $("beber").onclick = () => { const h = diaDe(); datos.agua[h] = (datos.agua[h] || 0) + 1; pintar(); };
 $("quitar").onclick = () => { const h = diaDe(); if (datos.agua[h]) datos.agua[h]--; pintar(); };
 $("nueva-cita").onsubmit = e => {
@@ -829,6 +895,7 @@ $("elegir-avatar").onchange = async e => {
 $("abrir-temas").onclick = () => $("panel-temas").showModal();
 $("cerrar-temas").onclick = () => $("panel-temas").close();
 ponerTema();
+pintarSemanaNueva();
 pintar();
 </script>
 </body>
