@@ -45,6 +45,11 @@
 .foto{text-align:center}
 .foto label{display:block;padding:11px;border-radius:14px;background:var(--campo);font-weight:600;font-size:14px;cursor:pointer;margin-top:8px}
 .foto input{position:absolute;opacity:0;width:1px;height:1px}
+footer{grid-column:1/-1;text-align:center;padding:14px;border-radius:22px;background:var(--tarjeta)}
+footer div{display:flex;gap:8px}
+footer button,footer label{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:14px;background:var(--campo);font-weight:600;font-size:14px;cursor:pointer}
+footer input{position:absolute;opacity:0;width:1px;height:1px}
+[data-tema=nubes] #progreso::before{background:conic-gradient(var(--acento) var(--p),var(--linea) 0)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--fondo2)}
 body{font-family:ui-rounded,-apple-system,system-ui,sans-serif;color:var(--tinta);min-height:100vh;background:var(--patron,linear-gradient(transparent,transparent)),linear-gradient(170deg,var(--fondo1),var(--fondo2));-webkit-font-smoothing:antialiased;padding:calc(env(safe-area-inset-top) + 20px) 14px calc(env(safe-area-inset-bottom) + 28px);max-width:460px;margin:auto}
@@ -52,7 +57,6 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 h1{font:700 30px/1.1 ui-serif,"New York",Georgia,serif;letter-spacing:-.01em}
 h1 em{color:var(--acento)}
 header p{color:var(--suave);margin-top:4px;font-size:14px}
-header p::first-letter{text-transform:uppercase}
 #abrir-temas{flex:none;border-radius:22px;background:var(--tarjeta);border:1px solid var(--linea);padding:0 16px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
 #abrir-temas::before{content:"";width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--acento) 50%,var(--principal) 50%)}
 dialog{color:var(--tinta);background:var(--tarjeta);border:0;border-radius:24px;padding:20px;width:min(92vw,400px);margin:auto}
@@ -135,7 +139,7 @@ section.cuenta{grid-column:auto;background:var(--cuenta);display:flex;flex-direc
 </style>
 </head>
 <body>
-<header><div><h1>Hoy <em>Toca</em></h1><p id="fecha"></p></div><button id="abrir-temas">Temas</button></header>
+<header><div><h1>Hoy <em>Toca</em></h1><p><b id="saludo"></b> · <span id="fecha"></span></p></div><button id="abrir-temas">Temas</button></header>
 <dialog id="panel-temas" aria-label="Temas"><h2>Temas</h2><div id="temas"></div><button class="hecho" id="cerrar-temas">Listo</button></dialog>
 <div id="aviso" role="status" hidden><span></span><button>Deshacer</button></div>
 <svg id="escena" viewBox="0 0 400 220" role="img" aria-label="Calle de Tokio con cerezos en flor"></svg>
@@ -183,6 +187,10 @@ section.cuenta{grid-column:auto;background:var(--cuenta);display:flex;flex-direc
   <ul id="habitos"></ul>
   <form id="nuevo-habito"><input aria-label="Nuevo hábito" placeholder="Nuevo hábito" maxlength="60"><button class="mas" aria-label="Añadir hábito">+</button></form>
 </section>
+<footer>
+  <h2>Copia de seguridad</h2>
+  <div><button id="exportar">Guardar copia</button><label>Recuperar copia<input id="importar" type="file" accept=".json,application/json"></label></div>
+</footer>
 </main>
 
 <script>
@@ -325,6 +333,28 @@ $("elegir-foto").onchange = async e => {
 };
 $("quitar-foto").onclick = () => borrarConAviso("tu foto", () => datos.foto = "");
 
+$("exportar").onclick = () => {
+  const enlace = document.createElement("a");
+  enlace.href = URL.createObjectURL(new Blob([JSON.stringify(datos)], { type: "application/json" }));
+  enlace.download = "hoy-toca-" + diaDe() + ".json";
+  enlace.click();
+  setTimeout(() => URL.revokeObjectURL(enlace.href), 1000);
+};
+$("importar").onchange = async e => {
+  const archivo = e.target.files[0];
+  e.target.value = "";
+  if (!archivo) return;
+  let copia;
+  try { copia = JSON.parse(await archivo.text()); } catch {}
+  const valida = copia && Array.isArray(copia.tareas) && copia.tareas.every(t => t && typeof t.nombre === "string")
+    && Array.isArray(copia.habitos) && copia.habitos.every(h => h && typeof h.nombre === "string" && Array.isArray(h.dias))
+    && Array.isArray(copia.citas || []) && (copia.citas || []).every(c => c && typeof c.fecha === "string" && typeof c.hora === "string");
+  if (!valida) return alert("Ese archivo no es una copia de Hoy Toca.");
+  if (!confirm("Se sustituirá lo que tienes ahora por la copia. ¿Seguir?")) return;
+  datos = Object.assign({ citas: [], agua: {}, motivo: "", cuando: "" }, copia);
+  ponerTema(); pintar();
+};
+
 function ponerTema() {
   const tema = TEMAS.some(t => t[0] === datos.tema) ? datos.tema : "rosa";
   document.documentElement.dataset.tema = tema;
@@ -358,6 +388,7 @@ function boton(clase, texto, marcada, alMarcar) {
 function pintar() {
   const hoy = diaDe(), ahora = new Date();
   ponerFoto();
+  $("saludo").textContent = ahora.getHours() < 6 ? "Buenas noches" : ahora.getHours() < 14 ? "Buenos días" : ahora.getHours() < 21 ? "Buenas tardes" : "Buenas noches";
   // Las tareas hechas y las citas de días anteriores desaparecen.
   datos.tareas = datos.tareas.filter(t => !t.hecha || t.hecha === hoy);
   datos.citas = datos.citas.filter(c => c.fecha >= hoy).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
