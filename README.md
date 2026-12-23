@@ -1,6 +1,6 @@
 # Hoy Toca
 
-Organiza tu día a día: citas, tareas, hábitos con racha, agua y una cuenta atrás, con temas de color y de ciudades (Tokio, París, Santorini) y los estilos Y2K y Azul oscuro.
+Organiza tu día a día: citas, tareas, hábitos con racha, agua y una cuenta atrás, con temas de color y de ciudades (Tokio, París, Santorini) paisajes (Pradera, Desierto) y estilos como Años 2000, Holográfico, Esmeralda, Lima o Azul oscuro.
 
 Es una web sin servidor ni instalación: la app está en `index.html`. Los datos se guardan solo en el navegador de cada dispositivo (no se sincronizan y se pierden si se borran los datos del navegador). Necesita conexión para abrirse.
 
