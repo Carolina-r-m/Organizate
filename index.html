@@ -215,12 +215,21 @@ function crear(tipo, clase, texto) { const e = document.createElement(tipo); if 
 
 let relojAviso;
 function borrarConAviso(texto, alBorrar) {
-  const antes = JSON.stringify(datos);
-  alBorrar(); pintar();
+  const listas = ["citas", "tareas", "habitos"].map(k => [k, [...datos[k]]]), foto = datos.foto;
+  alBorrar();
+  // Deshacer devuelve solo lo borrado, sin pisar lo que se haya hecho después.
+  const borrados = [];
+  listas.forEach(([k, antes]) => antes.forEach((x, i) => { if (!datos[k].includes(x)) borrados.push([k, i, x]); }));
+  const sinFoto = foto && !datos.foto;
+  pintar();
   const aviso = $("aviso");
   aviso.querySelector("span").textContent = "Borrado: " + texto;
   aviso.hidden = false;
-  aviso.querySelector("button").onclick = () => { datos = JSON.parse(antes); aviso.hidden = true; pintar(); };
+  aviso.querySelector("button").onclick = () => {
+    borrados.forEach(([k, i, x]) => datos[k].splice(i, 0, x));
+    if (sinFoto && !datos.foto) datos.foto = foto;
+    aviso.hidden = true; pintar();
+  };
   clearTimeout(relojAviso);
   relojAviso = setTimeout(() => aviso.hidden = true, 6000);
 }
@@ -352,6 +361,7 @@ $("importar").onchange = async e => {
   if (!valida) return alert("Ese archivo no es una copia de Hoy Toca.");
   if (!confirm("Se sustituirá lo que tienes ahora por la copia. ¿Seguir?")) return;
   datos = Object.assign({ citas: [], agua: {}, motivo: "", cuando: "" }, copia);
+  $("aviso").hidden = true;
   ponerTema(); pintar();
 };
 
