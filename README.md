@@ -1,6 +1,6 @@
 # Hoy Toca
 
-Organiza tu día a día: tareas, hábitos con racha, vasos de agua y una cuenta atrás.
+Organiza tu día a día: citas, tareas, hábitos con racha, agua y una cuenta atrás.
 
 Es una web sin servidor ni instalación: la app está en `index.html`. Los datos se guardan solo en el navegador de cada dispositivo (no se sincronizan y se pierden si se borran los datos del navegador). Necesita conexión para abrirse.
 
